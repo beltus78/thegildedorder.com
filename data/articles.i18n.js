@@ -36,7 +36,7 @@ module.exports = {
     fr: ["Le Pentagramme", "Une étoile à cinq branches à l’histoire bien plus ancienne et plus douce que ne le suggèrent les films.", [
       "L’étoile à cinq branches tracée d’un seul trait a des milliers d’années. Les disciples de Pythagore, dans la Grèce antique, l’utilisaient comme signe de santé et comme moyen de se reconnaître.",
       "Ses proportions contiennent sans cesse le nombre d’or, ce qui fascinait les mathématiciens. Au XVIe siècle, l’érudit Cornelius Agrippa y a dessiné une figure humaine, tête, bras et jambes aux cinq pointes.",
-      "Ce n’est qu’au XIXe siècle que des auteurs ont associé le pentagramme inversé à des idées plus sombres. Pointe en haut, il reste un symbole répandu de protection et des cinq éléments dans les traditions spirituelles modernes."]],
+      "Ce n’est qu’au XIXe siècle que des auteurs ont associé le pentagramme inversé à des idées plus sombres. Pointe en haut, il reste un symbole répandu de protection et des cinq éléments dans les traditions spirituelles modernes."], "Le pentagramme, étoile à cinq branches : son histoire chez Pythagore, le nombre d’or et Agrippa, bien plus ancienne et douce que ne le suggèrent les films."],
     pt: ["O Pentagrama", "Uma estrela de cinco pontas com uma história bem mais antiga e gentil do que os filmes sugerem.", [
       "A estrela de cinco pontas desenhada numa linha contínua tem milhares de anos. Os seguidores de Pitágoras, na Grécia antiga, a usavam como sinal de saúde e como forma de se reconhecerem.",
       "Suas proporções escondem a proporção áurea várias vezes, o que fascinava os matemáticos. No século XVI, o estudioso Cornélio Agrippa desenhou uma figura humana dentro dela, com cabeça, braços e pernas nas cinco pontas.",

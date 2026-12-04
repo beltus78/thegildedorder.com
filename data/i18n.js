@@ -62,6 +62,8 @@ module.exports = {
     inspired: "Inspired by this story?", shopCat: c => `Shop ${c}`,
     cLead: "Julius Caesar is said to have hidden his messages by shifting every letter a few places along the alphabet. Can you read this one?",
     cPlain: "GOLD IS PATIENT", answer: "Your answer", check: "Check", hintQ: "Need a hint?", hintA: "Each letter has moved three places forward. Move them back.",
+    abDesc: "Why The Gilded Order exists: a US-based shop of symbol jewellery and décor, a free members' club and honest Archive stories. Not linked to any fraternal order.", ctDesc: "Contact The Gilded Order on WhatsApp about an order, a custom ring or membership. We usually reply the same day. Write to us from the form or message directly.",
+    legalDesc: {"terms": "Terms for using The Gilded Order website and buying our symbol jewellery and décor: prices in US dollars, product photos, governing law and how to reach us.", "privacy": "How The Gilded Order uses your name, WhatsApp number and address to handle orders and membership. We never sell your data and never see your full card number.", "shipping-returns": "Shipping from $5.95 in the US (free over $50) and tracked delivery to eight African countries. 30-day returns on unworn items; damaged pieces replaced.", "membership-terms": "The Gilded Order membership is free, with no fee to join or stay. Perks are only those listed; membership gives no rank, title or benefit outside this site."},
     abTitle: "About", abH1: "Why the Gilded Order?", abWhat: "What we are, and aren't",
     abParas: ["People have carved meaning into rings, amulets and stone for thousands of years. An eye that watches, a serpent that renews itself, the tools of a builder. These symbols outlived the empires that made them.",
       "We started The Gilded Order to bring those symbols together in one honest place: a shop of carefully chosen pieces, a club for people who enjoy the history, and an archive that tells the real stories rather than the myths.",
@@ -100,6 +102,8 @@ module.exports = {
     shopTitle: "Shop Masonic-Style Rings, Eye Necklaces & Talismans",
     catTitles: { rings: "Masonic-Style Signet Rings & Bands", pendants: "Talisman & Amulet Pendants", eye: "All-Seeing Eye Necklaces & Pendants", accessories: "Masonic Cufflinks, Tie Chains & Tie Slides", decor: "Sacred Geometry & Ritual Decor" },
     prodDescTail: pr => `${pr}. Order on WhatsApp, delivery enquiries welcome across Africa.`,
+    prodDescTailShort: pr => `${pr}. Order on WhatsApp.`,
+    cipherDesc: "Crack The Gilded Order's Cipher of the Month: decode a short message hidden in a classic cipher and win 15% off your next order. A free puzzle for everyone.",
     nfTitle: "Not found", nfH1: "Lost in the labyrinth", nfText: "That page doesn't exist.", nfHome: "Return home",
     ph: ["PHOTOGRAPHY COMING SOON", "Ask on WhatsApp for photos of this piece"]
   },
@@ -166,6 +170,8 @@ module.exports = {
     inspired: "Cette histoire vous inspire ?", shopCat: c => `Voir : ${c}`,
     cLead: "On raconte que Jules César cachait ses messages en décalant chaque lettre de quelques rangs dans l’alphabet. Saurez-vous lire celui-ci ?",
     cPlain: "L OR EST PATIENT", answer: "Votre réponse", check: "Vérifier", hintQ: "Besoin d’un indice ?", hintA: "Chaque lettre a avancé de trois rangs. Faites-les reculer.",
+    abDesc: "Pourquoi The Gilded Order : boutique américaine de bijoux à symboles et de décoration, club gratuit et Archives honnêtes. Aucun lien avec un ordre fraternel.", ctDesc: "Contactez The Gilded Order sur WhatsApp pour une commande, une bague sur mesure ou l’adhésion. Réponse en général le jour même, via le formulaire ou en direct.",
+    legalDesc: {"terms": "Conditions d’utilisation du site The Gilded Order et d’achat de nos bijoux à symboles et objets de décoration : prix en dollars US, photos, droit applicable.", "privacy": "Comment The Gilded Order utilise votre nom, votre numéro WhatsApp et votre adresse pour les commandes et l’adhésion. Nous ne vendons jamais vos données.", "shipping-returns": "Livraison suivie vers huit pays d’Afrique (19,95 $, offerte dès 150 $) et aux États-Unis. Retours sous 30 jours pour les articles non portés ; casse remplacée.", "membership-terms": "L’adhésion à The Gilded Order est gratuite, sans frais pour adhérer ou rester. Seuls les avantages listés s’appliquent ; aucun rang ni titre hors de ce site."},
     abTitle: "À propos", abH1: "Pourquoi The Gilded Order ?", abWhat: "Ce que nous sommes, et ce que nous ne sommes pas",
     abParas: ["Depuis des milliers d’années, on grave du sens dans les bagues, les amulettes et la pierre. Un œil qui veille, un serpent qui se renouvelle, les outils d’un bâtisseur. Ces symboles ont survécu aux empires qui les ont créés.",
       "Nous avons fondé The Gilded Order pour réunir ces symboles en un lieu honnête : une boutique de pièces choisies avec soin, un club pour celles et ceux qui aiment leur histoire, et des archives qui racontent les faits plutôt que les mythes.",
@@ -204,6 +210,8 @@ module.exports = {
     shopTitle: "Bagues de style maçonnique, colliers œil et talismans",
     catTitles: { rings: "Chevalières et bagues de style maçonnique", pendants: "Pendentifs talismans et amulettes", eye: "Colliers et pendentifs œil qui voit tout", accessories: "Boutons de manchette et chaînes de cravate maçonniques", decor: "Déco géométrie sacrée et rituelle" },
     prodDescTail: pr => `${pr}. Commande sur WhatsApp, livraison en Afrique sur demande.`,
+    prodDescTailShort: pr => `${pr}. Commande sur WhatsApp.`,
+    cipherDesc: "Le chiffre du mois de The Gilded Order : décodez un court message caché dans un chiffre classique et gagnez 15 % sur votre prochaine commande. Énigme gratuite.",
     nfTitle: "Page introuvable", nfH1: "Perdu dans le labyrinthe", nfText: "Cette page n’existe pas.", nfHome: "Retour à l’accueil",
     ph: ["PHOTOS BIENTÔT DISPONIBLES", "Demandez les photos de cette pièce sur WhatsApp"]
   },
@@ -270,6 +278,8 @@ module.exports = {
     inspired: "Gostou desta história?", shopCat: c => `Ver ${c}`,
     cLead: "Dizem que Júlio César escondia suas mensagens trocando cada letra por outra algumas posições adiante no alfabeto. Você consegue ler esta?",
     cPlain: "O OURO E PACIENTE", answer: "Sua resposta", check: "Verificar", hintQ: "Precisa de uma dica?", hintA: "Cada letra avançou três posições. Volte-as.",
+    abDesc: "Por que The Gilded Order existe: loja americana de joias com símbolos e decoração, um clube gratuito e um Arquivo honesto. Sem vínculo com ordens fraternais.", ctDesc: "Fale com The Gilded Order pelo WhatsApp sobre um pedido, um anel personalizado ou a associação. Costumamos responder no mesmo dia, pelo formulário ou direto.",
+    legalDesc: {"terms": "Termos de uso do site The Gilded Order e de compra das nossas joias com símbolos e decoração: preços em dólares americanos, fotos dos produtos e lei aplicável.", "privacy": "Como The Gilded Order usa seu nome, WhatsApp e endereço para pedidos e associação. Nunca vendemos seus dados nem vemos o número completo do seu cartão.", "shipping-returns": "Entrega rastreada para oito países da África (US$ 19,95, grátis acima de US$ 150) e nos EUA. Devolução em 30 dias para itens não usados; avarias substituídas.", "membership-terms": "A associação ao The Gilded Order é gratuita, sem taxa para entrar ou continuar. Valem só os benefícios listados; não dá título nem posição fora deste site."},
     abTitle: "Sobre", abH1: "Por que The Gilded Order?", abWhat: "O que somos, e o que não somos",
     abParas: ["Há milhares de anos as pessoas gravam significados em anéis, amuletos e pedra. Um olho que vigia, uma serpente que se renova, as ferramentas de um construtor. Esses símbolos sobreviveram aos impérios que os criaram.",
       "Criamos The Gilded Order para reunir esses símbolos num lugar honesto: uma loja de peças escolhidas com cuidado, um clube para quem gosta da história e um arquivo que conta os fatos em vez dos mitos.",
@@ -308,6 +318,8 @@ module.exports = {
     shopTitle: "Anéis estilo maçônico, colares de olho e talismãs",
     catTitles: { rings: "Anéis de sinete e alianças estilo maçônico", pendants: "Pingentes talismã e amuletos", eye: "Colares e pingentes do olho que tudo vê", accessories: "Abotoaduras e correntes de gravata maçônicas", decor: "Decoração de geometria sagrada e ritual" },
     prodDescTail: pr => `${pr}. Peça pelo WhatsApp, entregas na África sob consulta.`,
+    prodDescTailShort: pr => `${pr}. Peça pelo WhatsApp.`,
+    cipherDesc: "A cifra do mês da The Gilded Order: decifre uma mensagem curta escondida numa cifra clássica e ganhe 15% de desconto no próximo pedido. Um enigma gratuito.",
     nfTitle: "Página não encontrada", nfH1: "Perdido no labirinto", nfText: "Esta página não existe.", nfHome: "Voltar ao início",
     ph: ["FOTOS EM BREVE", "Peça fotos desta peça pelo WhatsApp"]
   }

@@ -45,3 +45,10 @@ Content for SEO lives in data/content.js + data/articles.i18n.js (Archive articl
 - Search Console: SC not available via connector — topic from keyword research.
 - Competitors: ranking pages for "sacred geometry decor" are mostly crystal/decor shops' blogs promising "positive energy"/healing; our angle is honest history + styling + gifting. Product gap: no Flower of Life / Metatron's Cube wall art or pendant, no Platonic-solid set — all high-search items worth stocking.
 - Next ideas: witch's knot meaning (2 pendants), triple moon meaning, Templar cross meaning, "how to choose a signet ring", Christmas/New Year symbolic gift guide for South Africa/Kenya/Nigeria buyers.
+
+## 2026-12-05 — daily health check
+- Crawled all 225 sitemap URLs locally and live: all 200, one <h1>, titles ≤65, canonicals/hreflang/og/JSON-LD OK, no broken internal links or images, robots + sitemap valid; /cart/, /thank-you/, 404 noindex as intended. TLS cert valid to 2027-01-03; http → https is one 301.
+- Fixed (Fix Queue SC-010): /about/ and /legal/privacy/ (EN/FR/PT) used the generic site fallback description, clipped with "…". They now have their own 150–160 char descriptions (`abDesc`, `legalDesc` in data/i18n.js). Same treatment for /contact/ (`ctDesc`), the other legal pages (terms, shipping-returns, membership-terms) and /archive/cipher/ (`cipherDesc`) in all three languages.
+- Fixed: ~50 product descriptions were clipped mid-phrase ("delivery enquiries welcome across…"). build.js now uses a shorter tail (`prodDescTailShort`: price + "Order on WhatsApp.") when the full tail would pass 160 chars. FR /archive/the-pentagram/ got its own description (was teaser + tagline clipped).
+- Fixed: no Strict-Transport-Security or frame policy header. build.js now writes dist/_headers (HSTS 1 year without includeSubDomains, X-Frame-Options SAMEORIGIN, nosniff, referrer policy).
+- Not fixable from the repo: www.thegildedorder.com serves a Namecheap parking page over http and fails with Cloudflare error 525 over https — needs DNS / Pages custom-domain change (redirect www → apex).

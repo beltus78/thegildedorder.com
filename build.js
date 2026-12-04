@@ -216,7 +216,7 @@ ${joinBand}
       { "@type": "ListItem", position: 1, name: T.nav.shop, item: cfg.siteUrl + L("/shop/") },
       { "@type": "ListItem", position: 2, name: CATS[p.cat].name, item: cfg.siteUrl + L(`/shop/${p.cat}/`) },
       { "@type": "ListItem", position: 3, name: p.name, item: cfg.siteUrl + L(`/shop/p/${p.slug}/`) }] };
-    W(`shop/p/${p.slug}`, { title: `${p.name} – ${CATS[p.cat].name}`, desc: `${p.desc} ${T.prodDescTail(money(p.price))}`, ld: crumbs, active: "shop", body: `
+    W(`shop/p/${p.slug}`, { title: `${p.name} – ${CATS[p.cat].name}`, desc: [T.prodDescTail, T.prodDescTailShort].map(f => `${p.desc} ${f(money(p.price))}`).find(d => d.length <= 160) || `${p.desc} ${T.prodDescTail(money(p.price))}`, ld: crumbs, active: "shop", body: `
 <section class="wrap product">
   <div class="gallery">
     <div class="main-img" data-main>${img(p, 1)}</div>
@@ -288,7 +288,7 @@ ${articles.map(a => `<a class="article-card reveal" href="${L(`/archive/${a.slug
 ${a.body.map(p => p.startsWith("## ") ? `<h2>${artInline(p.slice(3))}</h2>` : `<p>${artInline(p)}</p>`).join("")}
 <div class="article-cta"><p>${T.inspired}</p><a class="btn gold" href="${L(`/shop/${c}/`)}">${esc(T.shopCat(CATS[c].name))}</a></div></article>` });
   }
-  W("archive/cipher", { title: T.cipherOfMonth, active: "archive", body: `
+  W("archive/cipher", { title: T.cipherOfMonth, desc: T.cipherDesc, active: "archive", body: `
 <section class="wrap narrow article center"><a class="crumb" href="${L("/archive/")}">← ${T.aTitle}</a><h1>${T.cipherOfMonth}</h1>
 <p class="lead">${esc(T.cLead)}</p>
 <p class="cipher">${caesar(T.cPlain)}</p>
@@ -319,13 +319,13 @@ ${faq.map(([q, a]) => `  <details><summary>${esc(q)}</summary><p>${esc(a)}</p></
   }
 
   // ---------- ABOUT / CONTACT ----------
-  W("about", { title: T.abTitle, active: "about", body: `
+  W("about", { title: T.abTitle, desc: T.abDesc, active: "about", body: `
 <section class="page-head"><div class="wrap"><p class="eyebrow">${T.abTitle}</p><h1>${esc(T.abH1)}</h1></div></section>
 <section class="wrap narrow article">
 <p>${esc(T.abParas[0])}</p><p>${esc(T.abParas[1])}</p>
 <h2>${esc(T.abWhat)}</h2>
 <p>${esc(T.abParas[2])}</p><p>${esc(T.abParas[3])}</p></section>` });
-  W("contact", { title: T.ctTitle, body: `
+  W("contact", { title: T.ctTitle, desc: T.ctDesc, body: `
 <section class="page-head"><div class="wrap"><h1>${T.ctH1}</h1><p class="lead">${esc(T.ctLead)}</p></div></section>
 <section class="wrap narrow section"><form class="contact-form" data-contact>
 <label class="field">${T.name}<input name="name" required></label>
@@ -336,7 +336,7 @@ ${faq.map(([q, a]) => `  <details><summary>${esc(q)}</summary><p>${esc(a)}</p></
 
   // ---------- LEGAL (templates — have them reviewed before launch) ----------
   for (const [k, [t, paras]] of Object.entries(T.legal)) {
-    W(`legal/${k}`, { title: t, body: `<article class="wrap narrow article"><h1>${esc(t)}</h1><p class="fine">${T.template}</p>${paras(cfg.legalName, cfg.address).map(p => `<p>${esc(p)}</p>`).join("")}</article>` });
+    W(`legal/${k}`, { title: t, desc: (T.legalDesc || {})[k], body: `<article class="wrap narrow article"><h1>${esc(t)}</h1><p class="fine">${T.template}</p>${paras(cfg.legalName, cfg.address).map(p => `<p>${esc(p)}</p>`).join("")}</article>` });
   }
   W("404.html", { title: T.nfTitle, body: `<section class="page-head center"><div class="wrap"><h1>${T.nfH1}</h1><p class="lead">${T.nfText}</p><a class="btn gold" href="${L("/")}">${T.nfHome}</a></div></section>` });
 }
@@ -360,6 +360,8 @@ fs.writeFileSync(path.join(__dirname, "image-manifest.csv"),
 // IndexNow (Bing, Yandex, Seznam, Naver): key file at the site root.
 const INDEXNOW_KEY = "52447ccd075156206d1a9189cc54f7b6";
 fs.writeFileSync(path.join(OUT, INDEXNOW_KEY + ".txt"), INDEXNOW_KEY);
+// Security headers for Cloudflare Pages (HSTS, no framing by other sites, no MIME sniffing).
+fs.writeFileSync(path.join(OUT, "_headers"), `/*\n  Strict-Transport-Security: max-age=31536000\n  X-Frame-Options: SAMEORIGIN\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${cfg.siteUrl}/sitemap.xml\n`);
 {
   const today = new Date().toISOString().slice(0, 10);
