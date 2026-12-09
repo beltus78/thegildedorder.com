@@ -2,6 +2,7 @@
 exports.articles = [
   {
     slug: "eye-of-providence",
+    date: "2026-11-16",
     title: "The Eye of Providence",
     teaser: "How an eye inside a triangle travelled from Renaissance altarpieces to the back of the US dollar.",
     body: [
@@ -13,6 +14,7 @@ exports.articles = [
   },
   {
     slug: "square-and-compass",
+    date: "2026-11-16",
     title: "The Square and Compass",
     teaser: "Builders' tools that became one of the world's best-known emblems.",
     body: [
@@ -23,6 +25,7 @@ exports.articles = [
   },
   {
     slug: "ouroboros",
+    date: "2026-11-16",
     title: "The Ouroboros",
     teaser: "The serpent that eats its own tail, from Egyptian tombs to alchemy.",
     body: [
@@ -33,6 +36,7 @@ exports.articles = [
   },
   {
     slug: "the-pentagram",
+    date: "2026-11-16",
     title: "The Pentagram",
     teaser: "A five-pointed star with a much older and kinder history than films suggest.",
     body: [
@@ -43,6 +47,7 @@ exports.articles = [
   },
   {
     slug: "as-above-so-below",
+    date: "2026-11-16",
     title: "As Above, So Below",
     teaser: "The Emerald Tablet and the idea that the small mirrors the great.",
     body: [
@@ -53,6 +58,7 @@ exports.articles = [
   },
   {
     slug: "knights-templar",
+    date: "2026-11-16",
     title: "The Knights Templar",
     teaser: "Warrior monks, a sudden downfall and seven centuries of legend.",
     body: [
@@ -63,6 +69,7 @@ exports.articles = [
   },
   {
     slug: "memento-mori",
+    date: "2026-11-24",
     title: "Memento Mori: Meaning, History and How to Wear a Skull Ring",
     seoTitle: "Memento Mori Meaning, History & Skull Rings",
     desc: "What memento mori means, from Roman and Stoic thought to medieval art and 17th-century skull rings, plus how to choose, wear and gift a memento mori ring.",
@@ -93,6 +100,7 @@ exports.articles = [
   },
   {
     slug: "sacred-geometry",
+    date: "2026-12-04",
     title: "Sacred Geometry: Meaning, History and Symbols for Your Home",
     seoTitle: "Sacred Geometry Meaning: History, Symbols & Decor",
     desc: "What sacred geometry means: the circle, vesica piscis, Flower of Life and Platonic solids, their real history, and how to use geometric decor at home.",

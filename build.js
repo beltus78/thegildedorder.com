@@ -1,5 +1,17 @@
 const SHIP = ["US", "ZA", "KE", "CM", "CD", "ML", "TD", "CI", "SN"];
 const RATES = { US: { rate: 5.95, freeOver: 50 }, INTL: { rate: 19.95, freeOver: 150 } }; // keep in sync with functions/_shipping.js
+// Structured data only (Google merchant listings). Countries and transit days mirror functions/_shipping.js; handling and return terms mirror the Shipping & Returns page.
+const SHIP_COUNTRIES = ["US", "ZA", "KE", "CM", "CD", "ML", "TD", "CI", "SN"];
+const SHIP_DAYS = { US: { min: 3, max: 7 }, INTL: { min: 10, max: 21 } };
+const shippingLd = price => ["US", "INTL"].map(zone => ({
+  "@type": "OfferShippingDetails",
+  shippingRate: { "@type": "MonetaryAmount", value: price >= RATES[zone].freeOver ? 0 : RATES[zone].rate, currency: "USD" },
+  shippingDestination: SHIP_COUNTRIES.filter(c => (c === "US") === (zone === "US")).map(c => ({ "@type": "DefinedRegion", addressCountry: c })),
+  deliveryTime: { "@type": "ShippingDeliveryTime",
+    handlingTime: { "@type": "QuantitativeValue", minValue: 3, maxValue: 7, unitCode: "DAY" },
+    transitTime: { "@type": "QuantitativeValue", minValue: SHIP_DAYS[zone].min, maxValue: SHIP_DAYS[zone].max, unitCode: "DAY" } } }));
+const returnLd = url => ({ "@type": "MerchantReturnPolicy", applicableCountry: SHIP_COUNTRIES, returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+  merchantReturnDays: 30, returnMethod: "https://schema.org/ReturnByMail", merchantReturnLink: url });
 // Static site generator for The Gilded Order. Run: node build.js  → outputs ./dist (Cloudflare Pages)
 // Languages: English at /, French at /fr/, Brazilian Portuguese at /pt/.
 const fs = require("fs");
@@ -80,15 +92,19 @@ for (const lang of LANGS) {
   const articles = baseArticles.map(a => lang === "en" ? a : { ...a, title: AT[a.slug][lang][0], teaser: AT[a.slug][lang][1], body: AT[a.slug][lang][2], desc: AT[a.slug][lang][3], seoTitle: AT[a.slug][lang][4] });
   const PH = placeholderFile(lang);
   // No photo on disk → point straight at the placeholder (same look as the onerror fallback, no 404 image URL in the HTML).
-  const img = (p, n, cls = "") => imgCount(p) < n && !cfg.imageBase
-    ? `<img class="${(cls + " is-ph").trim()}" src="${PH}" alt="${esc(p.name)} – ${T.photo} ${n}" loading="lazy">`
-    : `<img class="${cls}" src="${imgUrl(p, n)}" alt="${esc(p.name)} – ${T.photo} ${n}" loading="lazy" onerror="this.onerror=null;this.src='${PH}';this.classList.add('is-ph')">`;
+  // All product photos and placeholders are square: width/height stop layout shift. eager = above the fold (main product photo, first cards).
+  const img = (p, n, cls = "", eager = false) => {
+    const load = eager === "high" ? `loading="eager" fetchpriority="high"` : eager ? `loading="eager"` : `loading="lazy"`;
+    return imgCount(p) < n && !cfg.imageBase
+      ? `<img class="${(cls + " is-ph").trim()}" src="${PH}" alt="${esc(p.name)} – ${T.photo} ${n}" width="600" height="600" ${load}>`
+      : `<img class="${cls}" src="${imgUrl(p, n)}" alt="${esc(p.name)} – ${T.photo} ${n}" width="1000" height="1000" ${load} onerror="this.onerror=null;this.src='${PH}';this.classList.add('is-ph')">`;
+  };
   const W = (rel, opts) => {
     write((pre ? lang + "/" : "") + rel, layout({ ...opts, rel }));
     if (rel.endsWith(".html") || rel === "cart" || rel === "thank-you") return;
     const pp = "/" + (rel ? rel + "/" : "");
     const alts = opts.alts || Object.fromEntries(LANGS.map(lg => [lg, (lg === "en" ? "" : "/" + lg) + pp]));
-    sitemap.push({ url: cfg.siteUrl + L(pp), alts });
+    sitemap.push({ url: cfg.siteUrl + L(pp), alts, lastmod: opts.lastmod });
   };
   const jsStrings = { ...T.js, rates: RATES, shop: L("/shop/"), placeholder: PH, wa: cfg.whatsapp };
 
@@ -150,8 +166,8 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
 </body></html>`;
   }
 
-  const card = p => `<a class="card reveal" data-price="${p.price}" href="${L(`/shop/p/${p.slug}/`)}">
-  <div class="card-img">${img(p, 1)}${img(p, 2, "alt-img")}</div>
+  const card = (p, eager = false) => `<a class="card reveal" data-price="${p.price}" href="${L(`/shop/p/${p.slug}/`)}">
+  <div class="card-img">${img(p, 1, "", eager)}${img(p, 2, "alt-img")}</div>
   <div class="card-body"><span class="cat">${esc(CATS[p.cat].name)}</span><h3>${esc(p.name)}</h3>
   <span class="price">${p.priceFrom ? T.from : ""}${money(p.price)}</span></div></a>`;
 
@@ -181,7 +197,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
 <section class="wrap section how"><h2>${T.how[0]}</h2><div class="steps">${T.how[1].map(([h, t], i) => `<div class="step reveal"><span class="num">${i + 1}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("")}</div>
   <div class="actions center"><a class="btn gold" href="${L("/shop/")}">${T.exploreShop}</a><a class="btn wa" href="${wa(T.waHello)}" target="_blank" rel="noopener">${WA_ICON} ${T.chatOnWa}</a></div></section>
 <section class="wrap section"><div class="section-head"><h2>${T.featured}</h2><a href="${L("/shop/")}">${T.viewAll}</a></div>
-<div class="grid">${withPhotos(featured, 8).map(card).join("")}</div></section>
+<div class="grid">${withPhotos(featured, 8).map(p => card(p)).join("")}</div></section>
 <section class="band"><div class="wrap band-inner">
   <div><h2>${T.shopBySymbol}</h2><p class="muted">${esc(T.shopBySymbolText)}</p></div>
   <div class="cat-links">${CAT_KEYS.map(k => `<a href="${L(`/shop/${k}/`)}">${esc(CATS[k].name)}<span>${products.filter(p => p.cat === k).length}</span></a>`).join("")}</div>
@@ -200,7 +216,7 @@ ${joinBand}
 <section class="wrap section">
   <div class="filters"><a href="${L("/shop/")}" class="${!activeCat ? "on" : ""}">${T.all}</a>${CAT_KEYS.map(k => `<a href="${L(`/shop/${k}/`)}" class="${activeCat === k ? "on" : ""}">${esc(CATS[k].name)}</a>`).join("")}
   <select class="sort" data-sort aria-label="${T.sort}"><option value="">${T.sortFeatured}</option><option value="asc">${T.priceAsc}</option><option value="desc">${T.priceDesc}</option></select></div>
-  <div class="grid" data-grid>${list.map(card).join("")}</div>
+  <div class="grid" data-grid>${list.map((p, i) => card(p, i < 4)).join("")}</div>
 </section>${joinBand}`;
   W("shop", { title: T.shopTitle, desc: T.shopDesc, active: "shop", body: shopBody(products, T.allPieces, T.allPiecesText(products.length)) });
   for (const k of CAT_KEYS) W(`shop/${k}`, { title: T.catTitles[k], desc: CATS[k].blurb, active: "shop", body: shopBody(products.filter(p => p.cat === k), CATS[k].name, CATS[k].blurb, k) });
@@ -211,7 +227,8 @@ ${joinBand}
     const related = products.filter(x => x.cat === p.cat && x.slug !== p.slug).slice(0, 4);
     const priceText = (p.priceFrom ? T.from : "") + money(p.price);
     const ld = { "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.desc, image: thumbs.filter(n => n <= imgCount(p)).map(n => cfg.siteUrl + imgUrl(p, n)), url: cfg.siteUrl + L(`/shop/p/${p.slug}/`),
-      brand: { "@type": "Brand", name: cfg.name }, offers: { "@type": "Offer", priceCurrency: "USD", price: p.price, availability: "https://schema.org/InStock" } };
+      sku: p.slug, brand: { "@type": "Brand", name: cfg.name }, offers: { "@type": "Offer", url: cfg.siteUrl + L(`/shop/p/${p.slug}/`), priceCurrency: "USD", price: p.price, availability: "https://schema.org/InStock",
+        itemCondition: "https://schema.org/NewCondition", shippingDetails: shippingLd(p.price), hasMerchantReturnPolicy: returnLd(cfg.siteUrl + L("/legal/shipping-returns/")) } };
     const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: T.nav.shop, item: cfg.siteUrl + L("/shop/") },
       { "@type": "ListItem", position: 2, name: CATS[p.cat].name, item: cfg.siteUrl + L(`/shop/${p.cat}/`) },
@@ -219,7 +236,7 @@ ${joinBand}
     W(`shop/p/${p.slug}`, { title: `${p.name} – ${CATS[p.cat].name}`, desc: [T.prodDescTail, T.prodDescTailShort].map(f => `${p.desc} ${f(money(p.price))}`).find(d => d.length <= 160) || `${p.desc} ${T.prodDescTail(money(p.price))}`, ld: crumbs, active: "shop", body: `
 <section class="wrap product">
   <div class="gallery">
-    <div class="main-img" data-main>${img(p, 1)}</div>
+    <div class="main-img" data-main>${img(p, 1, "", "high")}</div>
     <div class="thumbs">${thumbs.map(n => `<button data-thumb="${imgUrl(p, n)}" aria-label="${T.photo} ${n}">${img(p, n)}</button>`).join("")}</div>
   </div>
   <div class="details">
@@ -238,7 +255,7 @@ ${joinBand}
     ${p.prop65 ? `<p class="fine warn">${esc(T.prop65)}</p>` : ""}
   </div>
 </section>
-<section class="wrap section"><div class="section-head"><h2>${T.youMayLike}</h2></div><div class="grid">${related.map(card).join("")}</div></section>
+<section class="wrap section"><div class="section-head"><h2>${T.youMayLike}</h2></div><div class="grid">${related.map(p => card(p)).join("")}</div></section>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>` });
   }
 
@@ -283,7 +300,12 @@ ${articles.map(a => `<a class="article-card reveal" href="${L(`/archive/${a.slug
   const artInline = t => esc(t).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (_, txt, u) => `<a href="${L(u)}">${txt}</a>`);
   for (const a of articles) {
     const c = a.shop || shopFor[a.slug];
-    W(`archive/${a.slug}`, { title: a.title, fullTitle: a.seoTitle, desc: a.desc || a.teaser, active: "archive", body: `
+    const artUrl = cfg.siteUrl + L(`/archive/${a.slug}/`);
+    const artLd = { "@context": "https://schema.org", "@type": "Article", headline: a.seoTitle || a.title, description: a.desc || a.teaser, inLanguage: T.htmlLang,
+      url: artUrl, mainEntityOfPage: artUrl, image: `${cfg.siteUrl}/assets/og-${lang}.jpg`,
+      ...(a.date ? { datePublished: a.date, dateModified: a.updated || a.date } : {}),
+      author: { "@type": "Organization", name: cfg.name, url: cfg.siteUrl }, publisher: { "@type": "Organization", name: cfg.name, logo: { "@type": "ImageObject", url: cfg.siteUrl + "/assets/favicon.svg" } } };
+    W(`archive/${a.slug}`, { title: a.title, fullTitle: a.seoTitle, desc: a.desc || a.teaser, active: "archive", ld: artLd, lastmod: a.updated || a.date, body: `
 <article class="wrap narrow article"><a class="crumb" href="${L("/archive/")}">← ${T.aTitle}</a><h1>${esc(a.title)}</h1><p class="lead">${esc(a.teaser)}</p>
 ${a.body.map(p => p.startsWith("## ") ? `<h2>${artInline(p.slice(3))}</h2>` : `<p>${artInline(p)}</p>`).join("")}
 <div class="article-cta"><p>${T.inspired}</p><a class="btn gold" href="${L(`/shop/${c}/`)}">${esc(T.shopCat(CATS[c].name))}</a></div></article>` });
@@ -310,7 +332,7 @@ ${a.body.map(p => p.startsWith("## ") ? `<h2>${artInline(p.slice(3))}</h2>` : `<
   ${c.intro.map(t => `<p class="lead">${esc(t)}</p>`).join("")}
   <div class="actions"><a class="btn wa" href="${wa(T.waHello + " (" + c.country + ")")}" target="_blank" rel="noopener">${WA_ICON} ${T.chatOnWa}</a><a class="btn gold" href="${L("/shop/")}">${T.exploreShop}</a><a class="btn ghost" href="${L("/membership/")}">${T.joinFree}</a></div>
   <p class="fine">${esc(CT.cities(c.cities))}</p></div></section>
-<section class="wrap section"><div class="section-head"><h2>${CT.popular}</h2><a href="${L("/shop/")}">${CT.allShop}</a></div><div class="grid">${withPhotos(picks, 8).map(card).join("")}</div></section>
+<section class="wrap section"><div class="section-head"><h2>${CT.popular}</h2><a href="${L("/shop/")}">${CT.allShop}</a></div><div class="grid">${withPhotos(picks, 8).map(p => card(p)).join("")}</div></section>
 <section class="wrap section how"><h2>${T.how[0]}</h2><div class="steps">${T.how[1].map(([h, t], i) => `<div class="step reveal"><span class="num">${i + 1}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("")}</div></section>
 ${joinBand}
 <section class="wrap section faq"><h2>${T.questions}</h2>
@@ -364,8 +386,8 @@ fs.writeFileSync(path.join(OUT, INDEXNOW_KEY + ".txt"), INDEXNOW_KEY);
 fs.writeFileSync(path.join(OUT, "_headers"), `/*\n  Strict-Transport-Security: max-age=31536000\n  X-Frame-Options: SAMEORIGIN\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${cfg.siteUrl}/sitemap.xml\n`);
 {
-  const today = new Date().toISOString().slice(0, 10);
-  const body = sitemap.map(e => `  <url><loc>${e.url}</loc><lastmod>${today}</lastmod>${Object.entries(e.alts).map(([lg, h]) => `<xhtml:link rel="alternate" hreflang="${I18N[lg].htmlLang}" href="${cfg.siteUrl}${h}"/>`).join("")}</url>`).join("\n");
+  // lastmod only where a real change date is known (Archive articles: date / updated in data/content.js); a build date on every URL teaches Google to ignore it.
+  const body = sitemap.map(e => `  <url><loc>${e.url}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ""}${Object.entries(e.alts).map(([lg, h]) => `<xhtml:link rel="alternate" hreflang="${I18N[lg].htmlLang}" href="${cfg.siteUrl}${h}"/>`).join("")}</url>`).join("\n");
   fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`);
   fs.writeFileSync(path.join(OUT, "sitemap.txt"), sitemap.map(e => e.url).join("\n") + "\n");
 }

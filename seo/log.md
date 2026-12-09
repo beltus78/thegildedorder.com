@@ -52,3 +52,10 @@ Content for SEO lives in data/content.js + data/articles.i18n.js (Archive articl
 - Fixed: ~50 product descriptions were clipped mid-phrase ("delivery enquiries welcome across…"). build.js now uses a shorter tail (`prodDescTailShort`: price + "Order on WhatsApp.") when the full tail would pass 160 chars. FR /archive/the-pentagram/ got its own description (was teaser + tagline clipped).
 - Fixed: no Strict-Transport-Security or frame policy header. build.js now writes dist/_headers (HSTS 1 year without includeSubDomains, X-Frame-Options SAMEORIGIN, nosniff, referrer policy).
 - Not fixable from the repo: www.thegildedorder.com serves a Namecheap parking page over http and fails with Cloudflare error 525 over https — needs DNS / Pages custom-domain change (redirect www → apex).
+
+## 2026-12-09 — fixes from the stats + SEO audit (requested by Beltus)
+- Product JSON-LD: added `sku`, offer `url`, `itemCondition`, `shippingDetails` (US $5.95 / Africa $19.95, free over $50 / $150; handling 3–7 days, transit US 3–7, Africa 10–21; same 9 countries as functions/_shipping.js) and `hasMerchantReturnPolicy` (30 days, by mail, link to /legal/shipping-returns/). Prices unchanged.
+- Archive articles: Article JSON-LD on all 24 article pages (8 articles × EN/FR/PT) with datePublished from the new `date` field in data/content.js.
+- Images: every product <img> now has width/height (photos 1000×1000, placeholder 600×600) to stop layout shift; main product photo loads eagerly with fetchpriority=high, first 4 cards on shop/category pages load eagerly.
+- Sitemap: `<lastmod>` was the build date on every URL; now only Archive articles carry it (their real date).
+- Audit findings outside the repo: all 37 Merchant Center products disapproved for "Misrepresentation"; www.thegildedorder.com still broken; Search Console not linked in Windsor.ai; no site analytics.
