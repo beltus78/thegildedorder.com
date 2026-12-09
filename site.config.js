@@ -10,6 +10,7 @@ module.exports = {
   legalName: "The Gilded Order",
   address: "21255 Burbank Boulevard, Woodland Hills, CA 91367, United States",
   postal: { streetAddress: "21255 Burbank Boulevard", addressLocality: "Woodland Hills", addressRegion: "CA", postalCode: "91367", addressCountry: "US" },
+  gaId: "G-4BPXTCV91N",                    // Google Analytics 4
   googleAdsId: "AW-18579092076",           // Google Ads tag (gtag.js)
   waConversion: "AW-18579092076/4sO2CKCL-7wdEOzkmZtF", // Google Ads conversion "WhatsApp click" (fires on every WhatsApp link/button)
   currency: "USD",
