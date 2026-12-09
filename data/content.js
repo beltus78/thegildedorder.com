@@ -4,6 +4,7 @@ exports.articles = [
     slug: "eye-of-providence",
     date: "2026-11-16",
     title: "The Eye of Providence",
+    seoTitle: "Eye of Providence Meaning: The All-Seeing Eye Explained",
     teaser: "How an eye inside a triangle travelled from Renaissance altarpieces to the back of the US dollar.",
     body: [
       "The eye inside a triangle, surrounded by rays of light, first became common in European religious art of the 1600s. The triangle stood for the Christian Trinity, and the eye stood for a God who watches over everyone.",
@@ -16,6 +17,7 @@ exports.articles = [
     slug: "square-and-compass",
     date: "2026-11-16",
     title: "The Square and Compass",
+    seoTitle: "Square and Compass Meaning: History of the Emblem",
     teaser: "Builders' tools that became one of the world's best-known emblems.",
     body: [
       "Medieval stonemasons depended on two simple tools. The square checked that corners were true, and the compass drew circles and measured distances. Good work was impossible without both.",
@@ -27,6 +29,7 @@ exports.articles = [
     slug: "ouroboros",
     date: "2026-11-16",
     title: "The Ouroboros",
+    seoTitle: "Ouroboros Meaning: The Snake Eating Its Own Tail",
     teaser: "The serpent that eats its own tail, from Egyptian tombs to alchemy.",
     body: [
       "One of the earliest known images of a serpent biting its own tail was found in the tomb of Tutankhamun, dating to the 1300s BC. It circled a figure on one of the gilded shrines that protected the king's body.",
@@ -38,6 +41,7 @@ exports.articles = [
     slug: "the-pentagram",
     date: "2026-11-16",
     title: "The Pentagram",
+    seoTitle: "Pentagram Meaning: History of the Five-Pointed Star",
     teaser: "A five-pointed star with a much older and kinder history than films suggest.",
     body: [
       "The five-pointed star drawn in one continuous line is thousands of years old. The followers of Pythagoras in ancient Greece used it as a sign of health and as a way to recognise one another.",
@@ -49,6 +53,7 @@ exports.articles = [
     slug: "as-above-so-below",
     date: "2026-11-16",
     title: "As Above, So Below",
+    seoTitle: "As Above, So Below Meaning: Origin of the Phrase",
     teaser: "The Emerald Tablet and the idea that the small mirrors the great.",
     body: [
       "The Emerald Tablet is a short, mysterious text credited to Hermes Trismegistus, a legendary teacher who combined the Greek god Hermes and the Egyptian god Thoth. The oldest surviving versions are in Arabic, from around the 8th to 10th centuries.",
@@ -60,6 +65,7 @@ exports.articles = [
     slug: "knights-templar",
     date: "2026-11-16",
     title: "The Knights Templar",
+    seoTitle: "Who Were the Knights Templar? History of the Order",
     teaser: "Warrior monks, a sudden downfall and seven centuries of legend.",
     body: [
       "The Knights Templar were founded around 1119 to protect pilgrims travelling to Jerusalem. They became one of the most powerful organisations in medieval Europe, with land, castles and an early form of banking.",

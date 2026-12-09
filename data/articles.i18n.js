@@ -157,3 +157,31 @@ module.exports = {
       "Geometria sagrada: significado, história e decoração"]
   }
 };
+
+// SEO titles (index 4) for the original Archive pieces — added 2026-12-10 by the daily site check
+(function(){const S={
+ "eye-of-providence": {
+  "fr": "Œil de la Providence : signification de l’œil qui voit tout",
+  "pt": "Olho da Providência: significado do olho que tudo vê"
+ },
+ "square-and-compass": {
+  "fr": "Équerre et compas : signification et histoire de l’emblème",
+  "pt": "Esquadro e compasso: significado e história do emblema"
+ },
+ "ouroboros": {
+  "fr": "Ouroboros : signification du serpent qui se mord la queue",
+  "pt": "Ouroboros: significado da serpente que morde a cauda"
+ },
+ "the-pentagram": {
+  "fr": "Pentagramme : sens et histoire de l’étoile à cinq branches",
+  "pt": "Pentagrama: significado e história da estrela de cinco pontas"
+ },
+ "knights-templar": {
+  "fr": "Qui étaient les Templiers ? Histoire de l’Ordre du Temple",
+  "pt": "Quem foram os Cavaleiros Templários? História da Ordem"
+ },
+ "as-above-so-below": {
+  "fr": "Ce qui est en haut est comme ce qui est en bas : le sens",
+  "pt": "O que está em cima é como o que está embaixo: significado"
+ }
+};for(const s in S)for(const l in S[s])module.exports[s][l][4]=S[s][l];})();

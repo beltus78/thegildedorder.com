@@ -59,3 +59,7 @@ Content for SEO lives in data/content.js + data/articles.i18n.js (Archive articl
 - Images: every product <img> now has width/height (photos 1000×1000, placeholder 600×600) to stop layout shift; main product photo loads eagerly with fetchpriority=high, first 4 cards on shop/category pages load eagerly.
 - Sitemap: `<lastmod>` was the build date on every URL; now only Archive articles carry it (their real date).
 - Audit findings outside the repo: all 37 Merchant Center products disapproved for "Misrepresentation"; www.thegildedorder.com still broken; Search Console not linked in Windsor.ai; no site analytics.
+
+## 2026-12-10 — daily site check (Claude)
+- Health: build OK (225 pages), all sitemap URLs 200 locally and live; one H1, titles/descriptions/canonicals/hreflang/og/JSON-LD OK; www/http → apex one 301 (SC-017 confirmed); TLS valid to 2027-01-08.
+- SEO (Project of the day, competitor-driven): six original Archive pieces had generic titles ("The Ouroboros | The Gilded Order"). Added keyword SEO titles in EN, FR and PT (meaning/history wording) for eye-of-providence, square-and-compass, ouroboros, the-pentagram, knights-templar, as-above-so-below. H1s and URLs unchanged.
