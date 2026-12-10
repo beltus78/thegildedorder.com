@@ -20,6 +20,24 @@ module.exports = [
     featured: ["gold-tone-eye-necklace", "oracle-eye-charm-necklace", "talisman-for-protection", "gilded-dome-ring", "glass-eye-charm", "blazing-star-steel-ring"]
   },
   {
+    slug: "nigeria", prep: "to Nigeria", lang: "en", country: "Nigeria", cities: "Lagos, Abuja, Port Harcourt, Ibadan and Kano",
+    title: "Masonic-Style Rings & All-Seeing Eye Jewellery in Nigeria",
+    desc: "Masonic-style rings, all-seeing eye necklaces and talisman pendants for Nigeria. See every price online, order on WhatsApp. Membership is free.",
+    h1: "Symbol jewellery for Nigeria",
+    intro: ["From Lagos to Abuja, The Gilded Order brings together signet rings, all-seeing eye pendants, cufflinks and decor built around history's best-known symbols: the square and compass, the eye of providence, the ouroboros. Each piece links to the real story behind its emblem in our Archive.",
+      "Every price is shown on the site. Choose your piece, then send us a WhatsApp message with your city. We confirm your ring size, delivery to Nigeria and the full total before you pay anything. We never ask for money to join, and we never promise wealth or influence."],
+    featured: ["sterling-square-and-compass-signet", "obsidian-tungsten-dome-ring", "sterling-eye-pendant", "all-seeing-eye-amulet", "black-enamel-emblem-cufflinks", "sacred-geometry-sphere-stand"]
+  },
+  {
+    slug: "ghana", prep: "to Ghana", lang: "en", country: "Ghana", cities: "Accra, Kumasi, Tamale, Takoradi and Cape Coast",
+    title: "All-Seeing Eye Necklaces, Talismans & Signet Rings in Ghana",
+    desc: "All-seeing eye necklaces, talisman pendants and Masonic-style rings for Ghana. Prices shown online, order on WhatsApp. Free membership.",
+    h1: "Symbol jewellery for Ghana",
+    intro: ["In Accra, Kumasi and across Ghana, The Gilded Order offers jewellery with a story: eye pendants, talismans based on centuries-old designs, bold signet rings and gilded decor. You can read the history of every symbol in our Archive before you choose.",
+      "Prices are on every piece. When you're ready, tap the WhatsApp button and tell us your city. We confirm sizing, delivery to Ghana and your total before any payment. Membership is free, and we never message anyone first asking for payment."],
+    featured: ["oracle-eye-charm-necklace", "dainty-eye-of-providence-charm", "talisman-of-good-fortune", "square-and-compass-steel-signet", "bronze-emblem-ring", "templar-shield-tie-slide"]
+  },
+  {
     slug: "cameroon", prep: "to Cameroon", lang: "en", country: "Cameroon", cities: "Douala, Yaoundé, Bamenda and Buea",
     title: "Masonic-Style Rings & Eye Jewellery in Cameroon",
     desc: "Masonic-style rings, all-seeing eye jewellery and talismans for Cameroon, in English and French. Order on WhatsApp. Join free.",

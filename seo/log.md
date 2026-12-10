@@ -63,3 +63,7 @@ Content for SEO lives in data/content.js + data/articles.i18n.js (Archive articl
 ## 2026-12-10 — daily site check (Claude)
 - Health: build OK (225 pages), all sitemap URLs 200 locally and live; one H1, titles/descriptions/canonicals/hreflang/og/JSON-LD OK; www/http → apex one 301 (SC-017 confirmed); TLS valid to 2027-01-08.
 - SEO (Project of the day, competitor-driven): six original Archive pieces had generic titles ("The Ouroboros | The Gilded Order"). Added keyword SEO titles in EN, FR and PT (meaning/history wording) for eye-of-providence, square-and-compass, ouroboros, the-pentagram, knights-templar, as-above-so-below. H1s and URLs unchanged.
+
+## 2026-12-10 — Nigeria and Ghana country pages (requested by Beltus)
+- New English landing pages /nigeria/ and /ghana/ in data/countries.js (SEO tracker item 10): own title, description, intro, cities and 6 featured pieces with photos; FAQPage JSON-LD from the shared country FAQ. They appear automatically in the sitemap, footer "we serve" list and home country chips. English only, like the other English-speaking markets.
+- Not changed: shipping countries in functions/_shipping.js and the product shippingDetails JSON-LD still list the 9 earlier countries (NG and GH not added; that is a checkout/shipping decision for Beltus).
