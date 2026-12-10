@@ -67,3 +67,4 @@ Content for SEO lives in data/content.js + data/articles.i18n.js (Archive articl
 ## 2026-12-10 — Nigeria and Ghana country pages (requested by Beltus)
 - New English landing pages /nigeria/ and /ghana/ in data/countries.js (SEO tracker item 10): own title, description, intro, cities and 6 featured pieces with photos; FAQPage JSON-LD from the shared country FAQ. They appear automatically in the sitemap, footer "we serve" list and home country chips. English only, like the other English-speaking markets.
 - Not changed: shipping countries in functions/_shipping.js and the product shippingDetails JSON-LD still list the 9 earlier countries (NG and GH not added; that is a checkout/shipping decision for Beltus).
+- Update (Beltus chose "Yes, add NG and GH"): Nigeria and Ghana added to the shipping countries (functions/_shipping.js checkout, build.js product shippingDetails/return JSON-LD) at the Africa rate, and named on the Shipping & Returns page in EN/FR/PT.

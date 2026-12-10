@@ -1,7 +1,7 @@
-const SHIP = ["US", "ZA", "KE", "CM", "CD", "ML", "TD", "CI", "SN"];
+const SHIP = ["US", "ZA", "KE", "CM", "CD", "ML", "TD", "CI", "SN", "NG", "GH"];
 const RATES = { US: { rate: 5.95, freeOver: 50 }, INTL: { rate: 19.95, freeOver: 150 } }; // keep in sync with functions/_shipping.js
 // Structured data only (Google merchant listings). Countries and transit days mirror functions/_shipping.js; handling and return terms mirror the Shipping & Returns page.
-const SHIP_COUNTRIES = ["US", "ZA", "KE", "CM", "CD", "ML", "TD", "CI", "SN"];
+const SHIP_COUNTRIES = ["US", "ZA", "KE", "CM", "CD", "ML", "TD", "CI", "SN", "NG", "GH"];
 const SHIP_DAYS = { US: { min: 3, max: 7 }, INTL: { min: 10, max: 21 } };
 const shippingLd = price => ["US", "INTL"].map(zone => ({
   "@type": "OfferShippingDetails",
