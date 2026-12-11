@@ -89,7 +89,7 @@ for (const lang of LANGS) {
   const L = p => pre + p;                 // localise an internal link
   const CATS = Object.fromEntries(CAT_KEYS.map(k => [k, { name: T.cats[k][0], blurb: T.cats[k][1] }]));
   const products = baseProducts.map(p => lang === "en" ? p : { ...p, name: PT[p.slug][lang][0], desc: PT[p.slug][lang][1] });
-  const articles = baseArticles.map(a => lang === "en" ? a : { ...a, title: AT[a.slug][lang][0], teaser: AT[a.slug][lang][1], body: AT[a.slug][lang][2], desc: AT[a.slug][lang][3], seoTitle: AT[a.slug][lang][4] });
+  const articles = baseArticles.map(a => lang === "en" ? a : { ...a, title: AT[a.slug][lang][0], teaser: AT[a.slug][lang][1], body: AT[a.slug][lang][2], desc: AT[a.slug][lang][3], seoTitle: AT[a.slug][lang][4], faq: AT[a.slug][lang][5] });
   const PH = placeholderFile(lang);
   // No photo on disk → point straight at the placeholder (same look as the onerror fallback, no 404 image URL in the HTML).
   // All product photos and placeholders are square: width/height stop layout shift. eager = above the fold (main product photo, first cards).
@@ -306,9 +306,15 @@ ${articles.map(a => `<a class="article-card reveal" href="${L(`/archive/${a.slug
       url: artUrl, mainEntityOfPage: artUrl, image: `${cfg.siteUrl}/assets/og-${lang}.jpg`,
       ...(a.date ? { datePublished: a.date, dateModified: a.updated || a.date } : {}),
       author: { "@type": "Organization", name: cfg.name, url: cfg.siteUrl }, publisher: { "@type": "Organization", name: cfg.name, logo: { "@type": "ImageObject", url: cfg.siteUrl + "/assets/favicon.svg" } } };
-    W(`archive/${a.slug}`, { title: a.title, fullTitle: a.seoTitle, desc: a.desc || a.teaser, active: "archive", ld: artLd, lastmod: a.updated || a.date, body: `
+    // Optional FAQ ([question, answer] pairs; FR/PT at index 5 in articles.i18n.js): rendered where the body has "{{faq}}" (else at the end) + FAQPage JSON-LD.
+    const faqHtml = a.faq && a.faq.length ? `<section class="faq"><h2>${esc(T.faqTitle)}</h2>
+${a.faq.map(([q, ans]) => `  <details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join("\n")}
+</section>` : "";
+    const ld = faqHtml ? { "@context": "https://schema.org", "@graph": [{ ...artLd, "@context": undefined }, { "@type": "FAQPage", mainEntity: a.faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) }] } : artLd;
+    const bodyHtml = a.body.map(p => p === "{{faq}}" ? faqHtml : p.startsWith("## ") ? `<h2>${artInline(p.slice(3))}</h2>` : `<p>${artInline(p)}</p>`).join("") + (a.body.includes("{{faq}}") ? "" : faqHtml);
+    W(`archive/${a.slug}`, { title: a.title, fullTitle: a.seoTitle, desc: a.desc || a.teaser, active: "archive", ld, lastmod: a.updated || a.date, body: `
 <article class="wrap narrow article"><a class="crumb" href="${L("/archive/")}">← ${T.aTitle}</a><h1>${esc(a.title)}</h1><p class="lead">${esc(a.teaser)}</p>
-${a.body.map(p => p.startsWith("## ") ? `<h2>${artInline(p.slice(3))}</h2>` : `<p>${artInline(p)}</p>`).join("")}
+${bodyHtml}
 <div class="article-cta"><p>${T.inspired}</p><a class="btn gold" href="${L(`/shop/${c}/`)}">${esc(T.shopCat(CATS[c].name))}</a></div></article>` });
   }
   W("archive/cipher", { title: T.cipherOfMonth, desc: T.cipherDesc, active: "archive", body: `
