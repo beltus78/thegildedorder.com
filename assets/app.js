@@ -78,17 +78,21 @@
     co.disabled = true; msg.textContent = T.opening;
     fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ country: (document.querySelector("[data-ship]") || {}).value, items: c.map(function (i) { return { slug: i.slug, size: i.size, qty: i.qty }; }) }) })
       .then(function (r) { return r.json(); })
-      .then(function (d) { if (d.url) location.href = d.url; else { msg.textContent = T.unavailable; co.disabled = false; } })
+      .then(function (d) { if (d.url) { ga("begin_checkout", { items: c.length }); location.href = d.url; } else { msg.textContent = T.unavailable; co.disabled = false; } })
       .catch(function () { msg.textContent = T.unavailable; co.disabled = false; });
   });
 
+  // Stripe returns buyers to the thank-you page: count it once per session as a purchase
+  if (/\/thank-you(\/|\.html)?$/.test(location.pathname)) { try { if (!sessionStorage.getItem("go-purchase")) { sessionStorage.setItem("go-purchase", "1"); ga("purchase", { currency: "USD" }); } } catch (_) {} }
+
   // Forms → WhatsApp
   var WA = T.wa;
-  function openWa(text) { if (window.gtagWa) window.gtagWa(); window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank", "noopener"); }
+  function ga(n, p) { try { if (typeof window.gtag === "function") window.gtag("event", n, p || {}); } catch (_) {} }
+  function openWa(text, kind) { ga("generate_lead", { lead_type: kind || "whatsapp" }); if (window.gtagWa) window.gtagWa(); window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank", "noopener"); }
   document.querySelectorAll("[data-join]").forEach(function (jf) {
     jf.addEventListener("submit", function (e) {
       e.preventDefault();
-      openWa(f(T.join, { name: jf.querySelector("input").value.trim() }));
+      openWa(f(T.join, { name: jf.querySelector("input").value.trim() }), "join");
     });
   });
   var cf = document.querySelector("[data-contact]");
@@ -97,7 +101,7 @@
     cf.addEventListener("submit", function (e) {
       e.preventDefault();
       var d = Object.fromEntries(new FormData(cf));
-      openWa(f(T.contact, { name: d.name, subject: d.subject ? f(T.subject, { s: d.subject }) : "", message: d.message }));
+      openWa(f(T.contact, { name: d.name, subject: d.subject ? f(T.subject, { s: d.subject }) : "", message: d.message }), "contact");
     });
   }
 

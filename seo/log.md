@@ -77,3 +77,5 @@ Content for SEO lives in data/content.js + data/articles.i18n.js (Archive articl
 - Internal links (all 200 locally in EN/FR/PT): /shop/eye/, /shop/p/dainty-eye-of-providence-charm/, /shop/p/all-seeing-eye-amulet/, /shop/p/oracle-eye-charm-necklace/, /shop/p/eye-necklace-gift-card/, /membership/, /contact/. Full local sitemap crawl: 227 URLs, all 200.
 - Competitor notes: ranking pages for "all seeing eye necklace meaning" mix the Eye of Providence with the evil eye/nazar and promise protection/luck; our angle is accurate history + a clear "is it OK to wear" answer. Product gap: no eye-in-triangle ring or signet, no men's heavier eye pendant in steel, no eye earrings.
 - Next ideas: FAQ blocks on the other short original Archive pieces (square-and-compass, ouroboros, pentagram, Templar, as-above-so-below), evil eye vs all-seeing eye guide, witch's knot, triple moon.
+
+- 2026-12-11: GA4 lead events added — successful quote/order/contact/wholesale forms send generate_lead, account sign-ups send sign_up, Stripe checkout sends begin_checkout and the thank-you page purchase. GA tag and consent setup unchanged.
