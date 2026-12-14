@@ -72,11 +72,11 @@ module.exports = {
     fr: ["L’Équerre et le Compas", "Des outils de bâtisseurs devenus l’un des emblèmes les plus connus au monde.", [
       "Les tailleurs de pierre du Moyen Âge dépendaient de deux outils simples. L’équerre vérifiait la justesse des angles, le compas traçait les cercles et mesurait les distances. Sans eux, impossible de bien travailler.",
       "Quand la franc-maçonnerie prend forme en Grande-Bretagne au début du XVIIIe siècle, elle emprunte le langage des maçons et fait de ces outils des symboles. L’équerre signifie l’honnêteté dans ses actes, le compas la mesure dans ses désirs.",
-      "L’emblème est aujourd’hui utilisé par des loges du monde entier. The Gilded Order n’est pas une loge et n’a aucun lien avec la franc-maçonnerie. Nous admirons simplement le dessin et son message : bâtir avec soin et vivre avec mesure."]],
+      "L’emblème est aujourd’hui utilisé par des loges du monde entier. The Gilded Order n’est pas une loge et n’a aucun lien avec la franc-maçonnerie. Nous admirons simplement le dessin et son message : bâtir avec soin et vivre avec mesure."], "Signification de l’équerre et du compas : outils des tailleurs de pierre médiévaux devenus l’emblème de la franc-maçonnerie au XVIIIe siècle. Histoire et sens."],
     pt: ["O Esquadro e o Compasso", "Ferramentas de construtores que viraram um dos emblemas mais conhecidos do mundo.", [
       "Os pedreiros medievais dependiam de duas ferramentas simples. O esquadro conferia se os cantos estavam certos, e o compasso traçava círculos e media distâncias. Sem os dois, não havia bom trabalho.",
       "Quando a Maçonaria tomou forma na Grã-Bretanha no início do século XVIII, adotou a linguagem dos pedreiros e transformou essas ferramentas em símbolos. O esquadro passou a significar honestidade nas ações, e o compasso, manter os desejos dentro de limites sensatos.",
-      "Hoje o emblema é usado por lojas no mundo todo. The Gilded Order não é uma loja maçônica e não tem ligação com a Maçonaria. Apenas admiramos o desenho e sua mensagem: construir com cuidado e viver com medida."]]
+      "Hoje o emblema é usado por lojas no mundo todo. The Gilded Order não é uma loja maçônica e não tem ligação com a Maçonaria. Apenas admiramos o desenho e sua mensagem: construir com cuidado e viver com medida."], "Significado do esquadro e compasso: ferramentas dos pedreiros medievais que viraram o emblema da Maçonaria no século XVIII. História e sentido do símbolo."]
   },
   "ouroboros": {
     fr: ["L’Ouroboros", "Le serpent qui se mord la queue, des tombeaux égyptiens à l’alchimie.", [
@@ -96,7 +96,7 @@ module.exports = {
     pt: ["O Pentagrama", "Uma estrela de cinco pontas com uma história bem mais antiga e gentil do que os filmes sugerem.", [
       "A estrela de cinco pontas desenhada numa linha contínua tem milhares de anos. Os seguidores de Pitágoras, na Grécia antiga, a usavam como sinal de saúde e como forma de se reconhecerem.",
       "Suas proporções escondem a proporção áurea várias vezes, o que fascinava os matemáticos. No século XVI, o estudioso Cornélio Agrippa desenhou uma figura humana dentro dela, com cabeça, braços e pernas nas cinco pontas.",
-      "Só no século XIX alguns escritores passaram a ligar o pentagrama invertido a ideias mais sombrias. Com a ponta para cima, continua sendo um símbolo muito usado de proteção e dos cinco elementos nas tradições espirituais modernas."]]
+      "Só no século XIX alguns escritores passaram a ligar o pentagrama invertido a ideias mais sombrias. Com a ponta para cima, continua sendo um símbolo muito usado de proteção e dos cinco elementos nas tradições espirituais modernas."], "Significado do pentagrama, a estrela de cinco pontas: dos pitagóricos e da proporção áurea a Agrippa, e por que o pentagrama invertido ganhou outro sentido."]
   },
   "as-above-so-below": {
     fr: ["Ce qui est en haut est comme ce qui est en bas", "La Table d’émeraude et l’idée que le petit reflète le grand.", [

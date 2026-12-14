@@ -79,3 +79,6 @@ Content for SEO lives in data/content.js + data/articles.i18n.js (Archive articl
 - Next ideas: FAQ blocks on the other short original Archive pieces (square-and-compass, ouroboros, pentagram, Templar, as-above-so-below), evil eye vs all-seeing eye guide, witch's knot, triple moon.
 
 - 2026-12-11: GA4 lead events added — successful quote/order/contact/wholesale forms send generate_lead, account sign-ups send sign_up, Stripe checkout sends begin_checkout and the thank-you page purchase. GA tag and consent setup unchanged.
+
+## 2026-12-15 — daily site check (Project of the day: The Gilded Order)
+- Meta descriptions written to match what people search (Search Console, last 28 days): /archive/square-and-compass/ (EN, FR "équerre et compas signification", PT "esquadro e compasso") and /archive/the-pentagram/ (EN, PT "estrela de cinco pontas", "pentagrama significado"). Before, these fell back to the teaser padded with the site tagline. All 151–159 chars, history as already stated in the articles.

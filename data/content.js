@@ -47,6 +47,7 @@ exports.articles = [
     date: "2026-11-16",
     title: "The Square and Compass",
     seoTitle: "Square and Compass Meaning: History of the Emblem",
+    desc: "Square and compass meaning: how medieval stonemasons' tools became the emblem of Freemasonry in the 1700s, and what the square and the compass stand for.",
     teaser: "Builders' tools that became one of the world's best-known emblems.",
     body: [
       "Medieval stonemasons depended on two simple tools. The square checked that corners were true, and the compass drew circles and measured distances. Good work was impossible without both.",
@@ -71,6 +72,7 @@ exports.articles = [
     date: "2026-11-16",
     title: "The Pentagram",
     seoTitle: "Pentagram Meaning: History of the Five-Pointed Star",
+    desc: "Pentagram meaning: the five-pointed star from Pythagoras and the golden ratio to Agrippa, and why the upside-down pentagram took on darker ideas later.",
     teaser: "A five-pointed star with a much older and kinder history than films suggest.",
     body: [
       "The five-pointed star drawn in one continuous line is thousands of years old. The followers of Pythagoras in ancient Greece used it as a sign of health and as a way to recognise one another.",
