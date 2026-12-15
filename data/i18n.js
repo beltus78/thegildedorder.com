@@ -107,7 +107,16 @@ module.exports = {
     prodDescTailShort: pr => `${pr}. Order on WhatsApp.`,
     cipherDesc: "Crack The Gilded Order's Cipher of the Month: decode a short message hidden in a classic cipher and win 15% off your next order. A free puzzle for everyone.",
     nfTitle: "Not found", nfH1: "Lost in the labyrinth", nfText: "That page doesn't exist.", nfHome: "Return home",
-    ph: ["PHOTOGRAPHY COMING SOON", "Ask on WhatsApp for photos of this piece"]
+    ph: ["PHOTOGRAPHY COMING SOON", "Ask on WhatsApp for photos of this piece"],
+    // "Price on request" pieces (sourced to order) and their illustration cards
+    onRequest: "Price on request — order on WhatsApp", onRequestShort: "Price on request", orderOnRequest: "Ask the price on WhatsApp",
+    waOnRequest: n => `Hello, I'm interested in the ${n}. Can you tell me the price and availability?`,
+    assurancesOnRequest: ["Sourced to order — ask for availability", "Price and options confirmed on WhatsApp before you pay", "Delivery to the US and across Africa"],
+    symbolStory: "The story behind the symbol:", illustration: "illustration", emblemLines: ["ILLUSTRATION · SOURCED TO ORDER", "Ask on WhatsApp for photos of this piece"],
+    cols: {
+      "square-and-compass": ["Square & Compass", "Rings, pendants, pins, cufflinks and tie chains with the square and compass emblem. We are a jewellery shop, not a lodge.", "Square & Compass Jewellery: Rings, Pendants & Pins", "Square and compass jewellery: signet rings, bands, pendants, lapel pins, cufflinks and tie chains. Order on WhatsApp, with delivery to the US and across Africa."],
+      "sacred-geometry": ["Sacred Geometry", "Flower of Life and Metatron's Cube pendants, geometric wall art, votives and candle holders.", "Sacred Geometry Jewellery & Decor", "Sacred geometry pendants and decor: Flower of Life, Metatron's Cube, hexagon votives, mosaic candle holders and sphere stands. Ask or order on WhatsApp today."]
+    }
   },
 
   fr: {
@@ -217,7 +226,15 @@ module.exports = {
     prodDescTailShort: pr => `${pr}. Commande sur WhatsApp.`,
     cipherDesc: "Le chiffre du mois de The Gilded Order : décodez un court message caché dans un chiffre classique et gagnez 15 % sur votre prochaine commande. Énigme gratuite.",
     nfTitle: "Page introuvable", nfH1: "Perdu dans le labyrinthe", nfText: "Cette page n’existe pas.", nfHome: "Retour à l’accueil",
-    ph: ["PHOTOS BIENTÔT DISPONIBLES", "Demandez les photos de cette pièce sur WhatsApp"]
+    ph: ["PHOTOS BIENTÔT DISPONIBLES", "Demandez les photos de cette pièce sur WhatsApp"],
+    onRequest: "Prix sur demande — commande sur WhatsApp", onRequestShort: "Prix sur demande", orderOnRequest: "Demander le prix sur WhatsApp",
+    waOnRequest: n => `Bonjour, je suis intéressé(e) par : ${n}. Pouvez-vous m’indiquer le prix et la disponibilité ?`,
+    assurancesOnRequest: ["Sur commande — demandez la disponibilité", "Prix et options confirmés sur WhatsApp avant paiement", "Livraison aux États-Unis et en Afrique"],
+    symbolStory: "L’histoire du symbole :", illustration: "illustration", emblemLines: ["ILLUSTRATION · SUR COMMANDE", "Demandez les photos de cette pièce sur WhatsApp"],
+    cols: {
+      "square-and-compass": ["Équerre et compas", "Bagues, pendentifs, pins, boutons de manchette et chaînes de cravate à l’emblème de l’équerre et du compas. Nous sommes une bijouterie, pas une loge.", "Bijoux équerre et compas : bagues, pendentifs, pins", "Bijoux équerre et compas : chevalières, anneaux, pendentifs, pins, boutons de manchette et chaînes de cravate. Commande sur WhatsApp, livraison en Afrique."],
+      "sacred-geometry": ["Géométrie sacrée", "Pendentifs Fleur de vie et Cube de Métatron, art mural géométrique, photophores et bougeoirs.", "Géométrie sacrée : bijoux et déco", "Bijoux et déco de géométrie sacrée : pendentifs Fleur de vie et Cube de Métatron, art mural, photophore hexagonal et bougeoirs. Commande sur WhatsApp."]
+    }
   },
 
   pt: {
@@ -327,6 +344,14 @@ module.exports = {
     prodDescTailShort: pr => `${pr}. Peça pelo WhatsApp.`,
     cipherDesc: "A cifra do mês da The Gilded Order: decifre uma mensagem curta escondida numa cifra clássica e ganhe 15% de desconto no próximo pedido. Um enigma gratuito.",
     nfTitle: "Página não encontrada", nfH1: "Perdido no labirinto", nfText: "Esta página não existe.", nfHome: "Voltar ao início",
-    ph: ["FOTOS EM BREVE", "Peça fotos desta peça pelo WhatsApp"]
+    ph: ["FOTOS EM BREVE", "Peça fotos desta peça pelo WhatsApp"],
+    onRequest: "Preço sob consulta — peça pelo WhatsApp", onRequestShort: "Preço sob consulta", orderOnRequest: "Consultar preço no WhatsApp",
+    waOnRequest: n => `Olá, tenho interesse em: ${n}. Pode me informar o preço e a disponibilidade?`,
+    assurancesOnRequest: ["Sob encomenda — consulte a disponibilidade", "Preço e opções confirmados no WhatsApp antes do pagamento", "Entrega nos EUA e na África"],
+    symbolStory: "A história do símbolo:", illustration: "ilustração", emblemLines: ["ILUSTRAÇÃO · SOB ENCOMENDA", "Peça fotos desta peça pelo WhatsApp"],
+    cols: {
+      "square-and-compass": ["Esquadro e compasso", "Anéis, pingentes, pins, abotoaduras e correntes de gravata com o emblema do esquadro e compasso. Somos uma joalheria, não uma loja maçônica.", "Joias esquadro e compasso: anéis, pingentes e pins", "Joias com esquadro e compasso: anéis de sinete, alianças, pingentes, pins de lapela, abotoaduras e correntes de gravata. Peça pelo WhatsApp, entregas na África."],
+      "sacred-geometry": ["Geometria sagrada", "Pingentes Flor da Vida e Cubo de Metatron, arte de parede geométrica, castiçais e porta-velas.", "Geometria sagrada: joias e decoração", "Joias e decoração de geometria sagrada: pingentes Flor da Vida e Cubo de Metatron, arte de parede, porta-velas hexagonal e castiçais. Peça pelo WhatsApp hoje."]
+    }
   }
 };

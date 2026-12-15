@@ -1,21 +1,24 @@
 // The Gilded Order — product catalogue.
 // price: retail price in USD. priceToConfirm: true = estimated, check against your wholesale cost before launch.
 // Images: 2+ per product, served from R2 at <imageBase>/products/<slug>/1.jpg, 2.jpg ...
+// price: null = "price on request" (sourced to order): no cart or checkout, WhatsApp quote only; `emblem` = illustration card (data/emblems.js) until photos exist.
+// sym: collection views (/shop/<key>/); guide: Archive slug linked from the product page; related: product slugs shown first under "You may also like".
+const NOTMASON = "We are a jewellery shop, not a lodge, and have no link to any Masonic body. The symbol carries no luck or protective power.";
 module.exports = [
   // ---------- RINGS ----------
-  { name: "Square & Compass Steel Signet", cat: "rings", price: 19, gbp: true, supplier: "West Coast Jewelry", link: "https://www.faire.com/en-gb/product/p_5rpswz8g",
+  { name: "Square & Compass Steel Signet", sym: ["square-and-compass"], cat: "rings", price: 19, gbp: true, supplier: "West Coast Jewelry", link: "https://www.faire.com/en-gb/product/p_5rpswz8g",
     desc: "A clean stainless steel signet carrying the square and compass. Light, durable and made for everyday wear." },
-  { name: "Square & Compass Band, 10mm", cat: "rings", price: 24.99, priceToConfirm: true, supplier: "West Coast Jewelry", link: "https://www.faire.com/product/p_933d1the",
+  { name: "Square & Compass Band, 10mm", sym: ["square-and-compass"], cat: "rings", price: 24.99, priceToConfirm: true, supplier: "West Coast Jewelry", link: "https://www.faire.com/product/p_933d1the",
     desc: "A flat 10mm stainless steel band with the square and compass set into the face. Just 7 grams on the hand." },
   { name: "Blazing Star Steel Ring", cat: "rings", price: 18.65, supplier: "Mio Queena", link: "https://www.faire.com/product/p_swb7pq2xyx",
     desc: "A gold-tone steel ring set with a five-pointed star in coloured enamel and ringed with sparkling crystals." },
-  { name: "Black Shield Two-Tone Ring", cat: "rings", price: 15, supplier: "West Coast Jewelry", link: "https://www.faire.com/product/p_60ejypze",
+  { name: "Black Shield Two-Tone Ring", sym: ["square-and-compass"], cat: "rings", price: 15, supplier: "West Coast Jewelry", link: "https://www.faire.com/product/p_60ejypze",
     desc: "A black enamel shield framed in steel, with a polished silver square and compass at its centre." },
   { name: "Bronze Emblem Ring", cat: "rings", price: 12.5, supplier: "Faire supplier", link: "https://www.faire.com/product/p_52cjr79kfz",
     desc: "Warm solid bronze with a cast emblem. It darkens gently with wear for a vintage finish." },
   { name: "Enamel & Crystal Nugget Ring", cat: "rings", price: 85, supplier: "PalmBeach Jewelry", link: "https://www.faire.com/product/p_eeth9twbs3",
     desc: "A bold nugget-textured ring with enamel inlay and cubic zirconia accents. Made to be noticed." },
-  { name: "Sterling Square & Compass Signet", cat: "rings", price: 89, supplier: "Espada Silver", link: "https://www.faire.com/product/p_8d34dpyfrd",
+  { name: "Sterling Square & Compass Signet", sym: ["square-and-compass"], cat: "rings", price: 89, supplier: "Espada Silver", link: "https://www.faire.com/product/p_8d34dpyfrd",
     desc: "A classic signet in solid silver, engraved with the square and compass. Our most traditional ring." },
   { name: "Sterling Emblem Ring, Medium", cat: "rings", price: 99, gbp: true, supplier: "Zeppo Merchandisers", link: "https://www.faire.com/en-gb/product/p_jnj29gaafv",
     desc: "Solid sterling silver in a medium profile, with a bold emblem standing for unity and wisdom." },
@@ -33,8 +36,21 @@ module.exports = [
     desc: "Brushed black tungsten with a domed profile and an engraved emblem. Width 8mm." },
   { name: "Retro Emblem Steel Ring", cat: "rings", price: 12.78, supplier: "TDS Management | Gothic", link: "https://www.faire.com/product/p_cprsguebtb",
     desc: "A vintage-styled stainless steel ring with an antiqued finish. An easy first piece." },
-  { name: "Custom Blue Lodge Ring", cat: "rings", price: 259, priceFrom: true, supplier: "The Ashlar Company (dropship)", link: "https://masonicshop.com/masonic-rings/?label=219",
+  { name: "Custom Blue Lodge Ring", sym: ["square-and-compass"], cat: "rings", price: 259, priceFrom: true, supplier: "The Ashlar Company (dropship)", link: "https://masonicshop.com/masonic-rings/?label=219",
     desc: "A made-to-order fraternal ring with your choice of stone and side panels. Prices from $259 depending on options." },
+  // sourced to order, price on request (added 2026-12-15)
+  { name: "Ouroboros Ring", cat: "rings", price: null, emblem: "ouroboros", guide: "ouroboros", related: ["ouroboros-pendant", "eye-and-ouroboros-pendant"],
+    seoTitle: "Ouroboros Ring, Serpent Eating Its Tail | The Gilded Order",
+    meta: "Ouroboros ring, a serpent biting its own tail, sourced to order in sterling silver, steel or gold tone. Send your ring size for a price on WhatsApp.",
+    desc: "A ring formed by the ouroboros, the serpent that swallows its own tail, so the band itself becomes an unbroken circle. It is a natural shape for the symbol and a popular choice for men and women who like snake rings with meaning behind them.\n\nSourced to order. Ouroboros rings are made in sterling silver, stainless steel and gold-plated metal, from slim stacking bands to heavy sculpted rings. Tell us the style, metal and your ring size (US or EU), and we will send photos and a price on WhatsApp before you pay.\n\nThe ouroboros is worn as a reminder of cycles and renewal, not as a charm: it brings no luck or protection." },
+  { name: "Templar Cross Signet Ring", cat: "rings", price: null, emblem: "cross-pattee", guide: "knights-templar", related: ["templar-cross-pattee-pendant", "templar-shield-tie-slide"],
+    seoTitle: "Templar Cross Signet Ring (Cross Pattée) | The Gilded Order",
+    meta: "Templar cross signet ring with the flared cross pattée, sourced to order in steel, silver or gold tone with red or black enamel. Price on WhatsApp.",
+    desc: "A signet ring engraved or set with the Templar cross, the cross pattée with arms that flare towards the ends. It suits men who want a heavier ring with a historical symbol rather than a fraternal emblem, and pairs well with our Templar Shield Tie Slide.\n\nSourced to order. Templar signets are commonly made in stainless steel, sterling silver and gold-plated metal, often with red or black enamel in the cross. Tell us the metal, enamel colour, your ring size (US or EU) and budget, and we will send photos and a price on WhatsApp before you pay.\n\nThis is a historical design. We are not linked to any modern Templar or chivalric organisation, and the cross is not sold as a charm." },
+  { name: "Memento Mori Skull Ring", cat: "rings", price: null, emblem: "skull", guide: "memento-mori", related: ["memento-mori-inlay-signet", "emblem-skull-steel-ring"],
+    seoTitle: "Memento Mori Skull Ring | The Gilded Order",
+    meta: "Memento mori skull ring, sourced to order in stainless steel or sterling silver, small or bold, with Latin engraving options. Price on request on WhatsApp.",
+    desc: "A skull ring in the memento mori tradition: 'remember that you will die', a reminder to use your time well. Unlike our signet with small skull accents, this is a ring where the skull is the main design.\n\nSourced to order. Memento mori skull rings are commonly made in 316L stainless steel and sterling silver, in polished, blackened or gold-tone finishes, from small detailed skulls to bold statement pieces, some with crossed bones or the Latin words engraved. Tell us the style, metal, your ring size (US or EU) and budget, and we will send photos and a price on WhatsApp.\n\nIn the memento mori tradition the skull is a reminder, not an omen: it brings neither good nor bad luck." },
 
   // ---------- PENDANTS & TALISMANS ----------
   { name: "Witches' Knot & Quartz Pendant", cat: "pendants", price: 16.07, supplier: "Faire supplier", link: "https://www.faire.com/product/p_zc8mzdreaa",
@@ -59,6 +75,27 @@ module.exports = [
     desc: "A classic pewter pentacle on a black cord." },
   { name: "Onyx Bat Pentagram Pendant", cat: "pendants", price: 55, priceToConfirm: true, supplier: "Silver Jewellery Cavern", link: "https://www.faire.com/product/p_5u5zuuj9hj",
     desc: "925 silver bat wings around a black onyx pentagram, 3.5cm including the bail. Tarnish-resistant." },
+  // sourced to order, price on request (added 2026-12-15)
+  { name: "Square & Compass Pendant", cat: "pendants", price: null, emblem: "square-compass", sym: ["square-and-compass"], guide: "square-and-compass", related: ["sterling-square-and-compass-signet", "square-and-compass-lapel-pin", "square-and-compass-cufflinks", "square-and-compass-tie-chain"],
+    seoTitle: "Square and Compass Pendant Necklace | The Gilded Order",
+    meta: "Square and compass pendant, sourced to order in steel, silver or gold tone, with or without the G. Price on request: order on WhatsApp, delivery to Africa.",
+    desc: "A pendant carrying the square and compass, the builders' emblem best known from Freemasonry. It is one of the square and compass pieces buyers in Africa, France and Brazil ask for most, worn on a chain as a quieter alternative to a signet ring.\n\nSourced to order. Square and compass pendants are commonly made in stainless steel, sterling silver or gold-plated metal, with or without the letter G and with plain or enamelled finishes. Tell us the metal and colour you prefer, whether you want the G, the pendant size, the chain length and your budget, and we will send photos and a price on WhatsApp before you pay.\n\n" + NOTMASON },
+  { name: "Templar Cross Pattée Pendant", slug: "templar-cross-pattee-pendant", cat: "pendants", price: null, emblem: "cross-pattee", guide: "knights-templar", related: ["templar-cross-signet-ring", "templar-shield-tie-slide"],
+    seoTitle: "Knights Templar Cross Pendant (Cross Pattée)",
+    meta: "Templar cross pattée pendant, sourced to order in steel, silver, pewter or gold tone, plain or with red enamel. Price on request: order on WhatsApp today.",
+    desc: "A pendant with the cross pattée, the cross with arms that widen towards the ends, widely associated with the Knights Templar, the medieval military order founded around 1119 and dissolved by the Pope in 1312. It is worn today as a Christian cross, as a link to medieval history, or simply for its strong, clean shape.\n\nSourced to order. Templar cross pendants are commonly made in stainless steel, sterling silver, pewter and gold-plated metal, plain or with red enamel. Tell us the metal, size, chain length and whether you want enamel, and we will reply on WhatsApp with photos and a price.\n\nWe are not linked to any modern Templar or chivalric organisation, and the cross is not sold as a charm." },
+  { name: "Ouroboros Pendant", cat: "pendants", price: null, emblem: "ouroboros", guide: "ouroboros", related: ["ouroboros-ring", "eye-and-ouroboros-pendant"],
+    seoTitle: "Ouroboros Pendant Necklace | The Gilded Order",
+    meta: "Ouroboros pendant, the serpent eating its own tail, sourced to order in steel, silver, bronze or gold tone. Price on request: order on WhatsApp today.",
+    desc: "A pendant of the ouroboros, the serpent or dragon that eats its own tail. One of the earliest known images of it comes from the tomb of Tutankhamun, and Greek alchemists later made it an emblem of 'the all is one'. Today it is worn as a reminder of cycles, renewal and endings that make room for beginnings.\n\nSourced to order. Ouroboros pendants are commonly made in stainless steel, sterling silver, bronze and gold-plated metal, from flat open circles to detailed scaled serpents. Tell us the metal, size and chain length, and whether you want a snake or a dragon, and we will reply on WhatsApp with photos and a price.\n\nThe ouroboros is a symbol, not a charm: it brings no luck or protection." },
+  { name: "Flower of Life Pendant", cat: "pendants", price: null, emblem: "flower-of-life", sym: ["sacred-geometry"], guide: "sacred-geometry", related: ["metatron-cube-pendant", "flower-of-life-wall-art", "sacred-geometry-sphere-stand"],
+    seoTitle: "Flower of Life Pendant Necklace | The Gilded Order",
+    meta: "Flower of Life pendant, the six-fold circle pattern of sacred geometry, sourced to order in silver, steel, gold tone or wood. Price on request on WhatsApp.",
+    desc: "A pendant with the Flower of Life: equal circles overlapping in a six-fold pattern inside a larger circle. Versions of this overlapping-circle grid appear in many cultures, while the name 'Flower of Life' itself is modern. People wear it for its balance and harmony, and it is a popular meaningful gift.\n\nSourced to order. Flower of Life pendants are made in sterling silver, stainless steel, gold-plated metal and wood, from flat cut-out discs to engraved medallions. Tell us the metal, diameter, chain length and budget, and we will send photos and a price on WhatsApp before you pay.\n\nIt is a geometric design, not a healing or energy device, and we make no such claims." },
+  { name: "Metatron Cube Pendant", cat: "pendants", price: null, emblem: "metatron", sym: ["sacred-geometry"], guide: "sacred-geometry", related: ["flower-of-life-pendant", "flower-of-life-wall-art"],
+    seoTitle: "Metatron's Cube Pendant Necklace | The Gilded Order",
+    meta: "Metatron's Cube pendant: 13 circles joined by straight lines, sourced to order in steel, silver or gold tone. Price on request: order on WhatsApp today.",
+    desc: "A pendant with Metatron's Cube: thirteen equal circles joined by straight lines, a figure in which people often trace the outlines of the Platonic solids. It is one of the best-known modern sacred geometry designs and a natural companion to the Flower of Life.\n\nSourced to order. Metatron's Cube pendants are made in stainless steel, sterling silver and gold-plated metal, as open line work or engraved discs. Tell us the metal, size and chain length, and we will reply on WhatsApp with photos and a price.\n\nIt is a geometric design worn for its meaning and beauty; we make no healing, energy or protective claims." },
 
   // ---------- ALL-SEEING EYE ----------
   { name: "Eye & Ouroboros Pendant", cat: "eye", price: 114, supplier: "We Are All Smith", link: "https://www.faire.com/product/p_aaf7zyswyb",
@@ -79,9 +116,18 @@ module.exports = [
     desc: "A small glass eye charm to hang in a car, a doorway or on a bag." },
   { name: "Eye Necklace Gift Card", cat: "eye", price: 12.95, supplier: "Wonder Imports Australia", link: "https://www.faire.com/en-au/product/p_qdt5bb9878",
     desc: "A gold-tone stainless steel eye necklace presented on a greeting card, ready to give." },
+  // sourced to order, price on request (added 2026-12-15)
+  { name: "All-Seeing Eye Ring", cat: "eye", price: null, emblem: "eye", guide: "eye-of-providence", related: ["all-seeing-eye-earrings", "dainty-eye-of-providence-charm", "all-seeing-eye-amulet"],
+    seoTitle: "All-Seeing Eye Ring (Eye of Providence) | The Gilded Order",
+    meta: "All-seeing eye ring with the Eye of Providence in a triangle, sourced to order in steel, silver or gold tone. Send your ring size for a price on WhatsApp.",
+    desc: "A ring with the all-seeing eye, the Eye of Providence: an eye inside a triangle, often surrounded by rays. Buyers ask for it as a signet, a band or a statement ring, and it suits anyone who likes our eye pendants but prefers to wear the symbol on the hand.\n\nSourced to order. Eye of Providence rings are commonly found in stainless steel, sterling silver and gold-plated finishes, from slim engraved bands to heavier signets with a raised triangle. Tell us the style, metal, your ring size (US or EU) and budget, and we will reply on WhatsApp with photos and a price.\n\nThe Eye of Providence is a Christian image of divine watchfulness, later used on the Great Seal of the United States. It is not the evil eye, and no ring brings luck or protection." },
+  { name: "All-Seeing Eye Earrings", cat: "eye", price: null, emblem: "eye", guide: "eye-of-providence", related: ["all-seeing-eye-ring", "dainty-eye-of-providence-charm", "sterling-eye-pendant"],
+    seoTitle: "All-Seeing Eye Earrings (Eye of Providence)",
+    meta: "All-seeing eye earrings: Eye of Providence studs or drops in silver or gold tone, sourced to order. Ask the price on WhatsApp, with delivery across Africa.",
+    desc: "Earrings with the all-seeing eye in a triangle, as studs or small drops. They pair well with our eye necklaces and make a simple, meaningful gift.\n\nSourced to order. Eye of Providence earrings are usually made in sterling silver or gold-plated metal, sometimes with tiny cubic zirconia stones or enamel. Tell us whether you want studs or drops, silver or gold colour, and whether you need hypoallergenic posts for sensitive ears, and we will send photos and a price on WhatsApp before you pay.\n\nThe all-seeing eye here is the Eye of Providence, not the blue evil-eye charm. It is worn as a symbol, not as a source of luck or protection." },
 
   // ---------- MEN'S ACCESSORIES ----------
-  { name: "Square & Compass Tie Chain", cat: "accessories", price: 54.99, supplier: "Cuff-Daddy", link: "https://www.faire.com/product/p_z4zemdfp3g",
+  { name: "Square & Compass Tie Chain", sym: ["square-and-compass"], cat: "accessories", price: 54.99, supplier: "Cuff-Daddy", link: "https://www.faire.com/product/p_z4zemdfp3g",
     desc: "A gold-plated tie chain with a gold-tone and blue square and compass. Made in the USA." },
   { name: "Black Enamel Emblem Cufflinks", cat: "accessories", price: 29.45, supplier: "Dalaco (David Aster)", link: "https://www.faire.com/product/p_7zc827jkjp",
     desc: "Cushion-shaped cufflinks in black enamel with an emblem, presented in a gift box. Two-year quality guarantee." },
@@ -89,22 +135,36 @@ module.exports = [
     desc: "Polished silver-tone and black cufflinks for formal and business wear. Boxed." },
   { name: "Templar Shield Tie Slide", cat: "accessories", price: 25, priceToConfirm: true, supplier: "William Sturt Fine Pewter", link: "https://www.faire.com/product/p_tt53j3pxtq",
     desc: "A fine pewter tie slide in the shape of a shield with an inset cross." },
+  // sourced to order, price on request (added 2026-12-15)
+  { name: "Square & Compass Lapel Pin", cat: "accessories", price: null, emblem: "square-compass", sym: ["square-and-compass"], guide: "square-and-compass", related: ["square-and-compass-cufflinks", "square-and-compass-tie-chain", "square-and-compass-pendant"],
+    seoTitle: "Square and Compass Lapel Pin | The Gilded Order",
+    meta: "Square and compass lapel pin, sourced to order in gold or silver tone with enamel options; single pins or group orders. Price on request on WhatsApp.",
+    desc: "A lapel pin with the square and compass emblem, for a suit jacket, blazer or coat. A pin is the most discreet way to wear the symbol and a common gift for a father, husband or friend on a birthday, anniversary or wedding day.\n\nSourced to order. These pins are usually die-struck metal in gold or silver tone, often filled with blue or black enamel, with a butterfly clutch back. Tell us the colour and finish, whether you want the letter G, how many pins you need (single pieces and small group orders are both welcome) and where to deliver, and we will reply on WhatsApp with photos and a price.\n\n" + NOTMASON },
+  { name: "Square & Compass Cufflinks", cat: "accessories", price: null, emblem: "square-compass", sym: ["square-and-compass"], guide: "square-and-compass", related: ["square-and-compass-tie-chain", "square-and-compass-lapel-pin", "black-enamel-emblem-cufflinks"],
+    seoTitle: "Square and Compass Cufflinks | The Gilded Order",
+    meta: "Square and compass cufflinks, sourced to order in gold or silver tone with blue or black enamel, boxed for gifting. Price on request: order on WhatsApp.",
+    desc: "A pair of cufflinks bearing the square and compass, for French-cuff shirts at weddings, dinners and formal events. Our other cufflinks carry general emblems; this listing is for buyers who want the square and compass itself.\n\nSourced to order. Square and compass cufflinks come in several styles: silver or gold tone, blue or black enamel, round or square faces, usually with toggle (bullet) backs and often in a gift box. Tell us the style and colour you like, whether you want a matching tie chain or pin, and the delivery country, and we will send photos and a price on WhatsApp before you pay.\n\n" + NOTMASON },
 
   // ---------- HOME & RITUAL DECOR ----------
-  { name: "Cathedral Hexagon Votive", cat: "decor", price: 82.8, supplier: "Unicorn Studio", link: "https://www.faire.com/product/p_d6437628t5",
+  { name: "Cathedral Hexagon Votive", sym: ["sacred-geometry"], cat: "decor", price: 82.8, supplier: "Unicorn Studio", link: "https://www.faire.com/product/p_d6437628t5",
     desc: "A hexagonal votive stand inspired by cathedral stonework and the geometry of sacred spaces." },
   { name: "Onyx Pyramid Candle Holders", cat: "decor", price: 92, supplier: "SAÉA", link: "https://www.faire.com/product/p_dp64ybb8su",
     desc: "Hand-carved banded onyx in a sharp pyramid shape, for taper candles. Each piece is unique." },
-  { name: "Sacred Geometry Sphere Stand", cat: "decor", price: 18, priceToConfirm: true, supplier: "Rock Paradise", link: "https://www.faire.com/product/p_fa2g2pd254",
+  { name: "Sacred Geometry Sphere Stand", sym: ["sacred-geometry"], cat: "decor", price: 18, priceToConfirm: true, supplier: "Rock Paradise", link: "https://www.faire.com/product/p_fa2g2pd254",
     desc: "An acrylic stand cut in a sacred-geometry pattern, for crystal spheres and orbs." },
   { name: "Carved Pentagram Wall Piece", cat: "decor", price: 22, priceToConfirm: true, supplier: "Green Tree", link: "https://www.faire.com/en-ca/product/p_zfg84kmn35",
     desc: "A 15cm carved wooden pentagram for a wall, shelf or meditation corner." },
   { name: "Triple Moon Keepsake Box", cat: "decor", price: 34, priceToConfirm: true, supplier: "Uncustomerry", link: "https://www.faire.com/product/p_p5d7dtg64d",
     desc: "A handcrafted wooden box engraved with a triple moon and pentacle. Holds tarot cards or small treasures." },
-  { name: "Geometric Mosaic Candle Holder", cat: "decor", price: 7, supplier: "Benjamin International", link: "https://www.faire.com/product/p_8p62ugcfb5",
+  { name: "Geometric Mosaic Candle Holder", sym: ["sacred-geometry"], cat: "decor", price: 7, supplier: "Benjamin International", link: "https://www.faire.com/product/p_8p62ugcfb5",
     desc: "A glass mosaic candle holder that throws geometric light across the room." },
   { name: "Pentagram Spell Candle Holder", cat: "decor", price: 5, priceToConfirm: true, supplier: "Something Different Wholesale", link: "https://www.faire.com/product/p_dkkpmr4t2t",
     desc: "A small bestselling holder for spell and chime candles." },
   { name: "Raven Chalice Candle Holder", cat: "decor", price: 9.9, supplier: "Kheops International", link: "https://www.faire.com/product/p_24mhb6yjwv",
-    desc: "A mini metal chalice with a pentacle and raven, for tealights.", prop65: true }
+    desc: "A mini metal chalice with a pentacle and raven, for tealights.", prop65: true },
+  // sourced to order, price on request (added 2026-12-15)
+  { name: "Flower of Life Wall Art", cat: "decor", price: null, emblem: "flower-of-life", sym: ["sacred-geometry"], guide: "sacred-geometry", related: ["flower-of-life-pendant", "cathedral-hexagon-votive", "geometric-mosaic-candle-holder"],
+    seoTitle: "Flower of Life Wall Art in Metal or Wood | The Gilded Order",
+    meta: "Flower of Life wall art in laser-cut metal or wood, black, gold or copper, small to large. Sourced to order, with the price on request on WhatsApp today.",
+    desc: "A wall piece of the Flower of Life, the six-fold pattern of overlapping circles. Made large, the pattern works as a calm focal point above a sofa, bed, desk or reflection corner, and as a gift for a new home or office.\n\nSourced to order. Flower of Life wall art is commonly made from laser-cut metal in black, gold or copper finishes, or from wood, in sizes from small panels to large statement pieces. Tell us the material, finish, size and the wall it is for, and we will send photos and a price on WhatsApp before you pay.\n\nIt is decoration with a long visual history, not a healing or energy device." }
 ];

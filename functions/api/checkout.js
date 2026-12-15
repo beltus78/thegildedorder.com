@@ -7,7 +7,8 @@ export async function onRequestPost({ request, env }) {
   if (!env.STRIPE_SECRET_KEY) return json({ error: "Checkout opens soon. Please check back shortly." }, 503);
   let body;
   try { body = await request.json(); } catch { return json({ error: "Bad request" }, 400); }
-  const items = (body.items || []).filter(i => catalog[i.slug]).slice(0, 50);
+  // Only catalogue items with a real positive price can be charged ("price on request" pieces are never in the catalogue).
+  const items = (body.items || []).filter(i => catalog[i.slug] && Number(catalog[i.slug].price) > 0).slice(0, 50);
   if (!items.length) return json({ error: "Your cart is empty." }, 400);
 
   const origin = new URL(request.url).origin;

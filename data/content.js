@@ -9,6 +9,7 @@ exports.articles = [
     desc: "All-seeing eye meaning: the Eye of Providence in Christian art, the 1782 US Great Seal, later Masonic use, whether to wear it, and how to style or gift one.",
     teaser: "How an eye inside a triangle travelled from Renaissance altarpieces to the back of the US dollar.",
     shop: "eye",
+    products: ["all-seeing-eye-ring", "all-seeing-eye-earrings", "dainty-eye-of-providence-charm", "all-seeing-eye-amulet"],
     body: [
       "The all-seeing eye, an eye set inside a triangle and surrounded by rays of light, is properly called the Eye of Providence. You can find it on church ceilings, on the back of the US one-dollar bill and on necklaces around the world. This guide explains where the symbol really comes from, what it means, whether it is OK to wear one, and how to style or give an eye pendant.",
       "## What the Eye of Providence means",
@@ -30,6 +31,7 @@ exports.articles = [
       "Mix metals with care: one warm tone (gold or copper) and one cool tone (silver or steel) work together when one piece is clearly the main one. In hot, humid weather, wipe pendants after wearing and store them dry so plated finishes last longer. Browse the full [all-seeing eye collection](/shop/eye/).",
       "## Giving an eye pendant as a gift",
       "The eye makes a thoughtful gift for moments about seeing clearly: a graduation, a new job, starting a business or a fresh start after a hard year. The [Oracle Eye Charm Necklace](/shop/p/oracle-eye-charm-necklace/) is light and understated for someone new to symbolic jewellery, and the [Eye Necklace Gift Card](/shop/p/eye-necklace-gift-card/) comes presented on a card, ready to give. Add a short note on what the symbol means to you, for example 'keep your eyes open to what matters', so the meaning travels with the gift. If you are unsure how the receiver's family sees the symbol, ask first or choose a more stylised piece.",
+      "{{products}}",
       "{{faq}}",
       "## Questions before you order?",
       "Membership of The Gilded Order is free and includes every Archive story and updates on new pieces; [join here](/membership/). If you need help choosing a piece or with delivery to your country, [contact us](/contact/) and we will answer on WhatsApp."
@@ -50,8 +52,8 @@ exports.articles = [
     seoTitle: "Square and Compass Meaning: History of the Emblem",
     desc: "Square and compass meaning: how medieval stonemasons' tools became the emblem of Freemasonry in the 1700s, and what the square and the compass stand for.",
     teaser: "Builders' tools that became one of the world's best-known emblems.",
-    shop: "rings",
-    products: ["sterling-square-and-compass-signet", "square-and-compass-steel-signet", "square-and-compass-band-10mm", "square-and-compass-tie-chain"],
+    shop: "square-and-compass",
+    products: ["sterling-square-and-compass-signet", "square-and-compass-steel-signet", "square-and-compass-pendant", "square-and-compass-lapel-pin", "square-and-compass-cufflinks", "square-and-compass-tie-chain"],
     body: [
       "The square and compass, a builder's square and a pair of compasses laid over each other, often with a letter G in the middle, is the best-known emblem of Freemasonry. You see it on lodge buildings, car badges, rings and cufflinks from Lagos and Johannesburg to Paris and São Paulo. This guide explains what the square and the compass each stand for, what the G means, where the emblem came from, and how, and whether, to wear it.",
       "## What the square and compass mean",
@@ -97,6 +99,7 @@ exports.articles = [
     title: "The Ouroboros",
     seoTitle: "Ouroboros Meaning: The Snake Eating Its Own Tail",
     teaser: "The serpent that eats its own tail, from Egyptian tombs to alchemy.",
+    products: ["ouroboros-pendant", "ouroboros-ring", "eye-and-ouroboros-pendant"],
     body: [
       "One of the earliest known images of a serpent biting its own tail was found in the tomb of Tutankhamun, dating to the 1300s BC. It circled a figure on one of the gilded shrines that protected the king's body.",
       "Greek alchemists later made the ouroboros a key image. In a famous early alchemical drawing, the serpent surrounds the words 'the all is one'. It stood for endless cycles: creation and destruction, beginning and ending.",
@@ -134,6 +137,7 @@ exports.articles = [
     title: "The Knights Templar",
     seoTitle: "Who Were the Knights Templar? History of the Order",
     teaser: "Warrior monks, a sudden downfall and seven centuries of legend.",
+    products: ["templar-cross-pattee-pendant", "templar-cross-signet-ring", "templar-shield-tie-slide"],
     body: [
       "The Knights Templar were founded around 1119 to protect pilgrims travelling to Jerusalem. They became one of the most powerful organisations in medieval Europe, with land, castles and an early form of banking.",
       "In 1307 King Philip IV of France, who owed the order money, had its members arrested on charges that most historians now see as invented. Pope Clement V dissolved the order in 1312, and its last Grand Master was burned at the stake in 1314.",
@@ -148,6 +152,7 @@ exports.articles = [
     desc: "What memento mori means, from Roman and Stoic thought to medieval art and 17th-century skull rings, plus how to choose, wear and gift a memento mori ring.",
     teaser: "Two Latin words, 'remember you will die', and how they became one of jewellery's oldest designs.",
     shop: "rings",
+    products: ["memento-mori-skull-ring", "memento-mori-inlay-signet", "emblem-skull-steel-ring"],
     body: [
       "Memento mori is Latin for 'remember that you will die'. Said aloud it sounds grim, yet for most of its long history the phrase has been used in the opposite spirit: as a push to live well, to stay humble and to spend time on what matters. Few symbols have been carried on the body for as long. This story follows the idea from ancient Rome to today's skull rings, and ends with practical advice for anyone choosing one.",
       "## Rome: a reminder in the moment of glory",
@@ -178,7 +183,8 @@ exports.articles = [
     seoTitle: "Sacred Geometry Meaning: History, Symbols & Decor",
     desc: "What sacred geometry means: the circle, vesica piscis, Flower of Life and Platonic solids, their real history, and how to use geometric decor at home.",
     teaser: "Circles, hexagons and perfect solids: the true story behind sacred geometry, and how to bring it into a room.",
-    shop: "decor",
+    shop: "sacred-geometry",
+    products: ["flower-of-life-pendant", "metatron-cube-pendant", "flower-of-life-wall-art", "cathedral-hexagon-votive"],
     body: [
       "Sacred geometry is the old idea that certain shapes, such as the circle, the triangle, the hexagon and a handful of perfectly regular solids, say something about the order of the world. Builders, philosophers and artists in many cultures have used these forms to design temples, windows, tiles and textiles. Today the phrase also names a popular style of art and decor. This guide separates the documented history from the modern legends, explains the main symbols and ends with practical ideas for bringing geometric pieces into your home.",
       "## Why shapes were called sacred",

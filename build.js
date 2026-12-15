@@ -50,14 +50,19 @@ const COUNTRIES = require("./data/countries");
 const OUT = path.join(__dirname, "dist");
 const LANGS = ["en", "fr", "pt"];
 const CAT_KEYS = ["rings", "pendants", "eye", "accessories", "decor"];
+const COL_KEYS = ["square-and-compass", "sacred-geometry"];
+// "Price on request" pieces: price null/undefined → no cart, no checkout, no Offer markup; quote on WhatsApp only.
+const onRequest = p => !(typeof p.price === "number" && p.price > 0);
 
 const slugify = s => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const wa = text => `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}`;
 const money = n => "$" + Number(n).toFixed(2);
-baseProducts.forEach(p => { p.slug = slugify(p.name); });
+baseProducts.forEach(p => { p.slug = p.slug || slugify(p.name); }); // optional explicit slug (e.g. names with accents)
 const missing = baseProducts.filter(p => !PT[p.slug]).map(p => p.slug);
 if (missing.length) throw new Error("Missing translations for: " + missing.join(", "));
+const missingMeta = baseProducts.filter(p => p.meta && LANGS.some(lg => lg !== "en" && !PT[p.slug][lg][2])).map(p => p.slug);
+if (missingMeta.length) throw new Error("Missing FR/PT meta descriptions for: " + missingMeta.join(", "));
 
 const WA_ICON = `<svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>`;
 const LOGO = `<svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/><path d="M32 12 L49 42 L15 42 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 22 L40.5 37 L23.5 37 Z" fill="currentColor" opacity=".9"/><circle cx="32" cy="50" r="2" fill="currentColor"/></svg>`;
@@ -67,6 +72,7 @@ const IMG_DIR = path.join(__dirname, "images", "products");
 const imgCount = p => { try { return fs.readdirSync(path.join(IMG_DIR, p.slug)).filter(f => /^\d+\.jpg$/.test(f)).length; } catch { return 0; } };
 const imgUrl = (p, n) => `${imgCount(p) >= n ? "" : cfg.imageBase.replace(/\/$/, "")}/products/${p.slug}/${n}.jpg`;
 const caesar = s => s.replace(/[A-Z]/g, c => String.fromCharCode((c.charCodeAt(0) - 65 + 3) % 26 + 65));
+const emblemFile = (key, lang) => `/assets/emblems/${key}-${lang}.svg`;
 const placeholderFile = lang => lang === "en" ? "/assets/placeholder.svg" : `/assets/placeholder-${lang}.svg`;
 
 function placeholderSvg(lines) {
@@ -88,13 +94,16 @@ for (const lang of LANGS) {
   const pre = lang === "en" ? "" : `/${lang}`;
   const L = p => pre + p;                 // localise an internal link
   const CATS = Object.fromEntries(CAT_KEYS.map(k => [k, { name: T.cats[k][0], blurb: T.cats[k][1] }]));
-  const products = baseProducts.map(p => lang === "en" ? p : { ...p, name: PT[p.slug][lang][0], desc: PT[p.slug][lang][1] });
+  const products = baseProducts.map(p => lang === "en" ? p : { ...p, name: PT[p.slug][lang][0], desc: PT[p.slug][lang][1], meta: PT[p.slug][lang][2], seoTitle: PT[p.slug][lang][3] });
+  // Collections (symbol views across categories): products carry `sym: [key]`; names/blurbs in data/i18n.js `cols`.
+  const COLS = Object.fromEntries(COL_KEYS.map(k => [k, { name: T.cols[k][0], blurb: T.cols[k][1], title: T.cols[k][2], desc: T.cols[k][3] }]));
   const articles = baseArticles.map(a => lang === "en" ? a : { ...a, title: AT[a.slug][lang][0], teaser: AT[a.slug][lang][1], body: AT[a.slug][lang][2], desc: AT[a.slug][lang][3], seoTitle: AT[a.slug][lang][4], faq: AT[a.slug][lang][5] });
   const PH = placeholderFile(lang);
   // No photo on disk → point straight at the placeholder (same look as the onerror fallback, no 404 image URL in the HTML).
   // All product photos and placeholders are square: width/height stop layout shift. eager = above the fold (main product photo, first cards).
   const img = (p, n, cls = "", eager = false) => {
     const load = eager === "high" ? `loading="eager" fetchpriority="high"` : eager ? `loading="eager"` : `loading="lazy"`;
+    if (p.emblem && imgCount(p) < n) return `<img class="${(cls + " is-ph").trim()}" src="${emblemFile(p.emblem, lang)}" alt="${esc(p.name)} – ${T.illustration}" width="600" height="600" ${load}>`;
     return imgCount(p) < n && !cfg.imageBase
       ? `<img class="${(cls + " is-ph").trim()}" src="${PH}" alt="${esc(p.name)} – ${T.photo} ${n}" width="600" height="600" ${load}>`
       : `<img class="${cls}" src="${imgUrl(p, n)}" alt="${esc(p.name)} – ${T.photo} ${n}" width="1000" height="1000" ${load} onerror="this.onerror=null;this.src='${PH}';this.classList.add('is-ph')">`;
@@ -167,10 +176,10 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
 </body></html>`;
   }
 
-  const card = (p, eager = false) => `<a class="card reveal" data-price="${p.price}" href="${L(`/shop/p/${p.slug}/`)}">
+  const card = (p, eager = false) => `<a class="card reveal"${onRequest(p) ? "" : ` data-price="${p.price}"`} href="${L(`/shop/p/${p.slug}/`)}">
   <div class="card-img">${img(p, 1, "", eager)}${img(p, 2, "alt-img")}</div>
   <div class="card-body"><span class="cat">${esc(CATS[p.cat].name)}</span><h3>${esc(p.name)}</h3>
-  <span class="price">${p.priceFrom ? T.from : ""}${money(p.price)}</span></div></a>`;
+  <span class="price">${onRequest(p) ? T.onRequestShort : (p.priceFrom ? T.from : "") + money(p.price)}</span></div></a>`;
 
   const joinBand = `<section class="join-band reveal"><div class="wrap join-inner"><div><h2>${esc(T.joinBand[0])}</h2><p>${esc(T.joinBand[1])}</p></div>
   <form class="join inline" data-join><input name="name" required placeholder="${esc(T.firstName)}"><button class="btn wa">${WA_ICON} ${T.joinWa}</button></form></div></section>`;
@@ -215,18 +224,20 @@ ${joinBand}
   const shopBody = (list, heading, blurb, activeCat) => `
 <section class="page-head"><div class="wrap"><p class="eyebrow">${T.shopEyebrow}</p><h1>${esc(heading)}</h1><p class="lead">${esc(blurb)}</p></div></section>
 <section class="wrap section">
-  <div class="filters"><a href="${L("/shop/")}" class="${!activeCat ? "on" : ""}">${T.all}</a>${CAT_KEYS.map(k => `<a href="${L(`/shop/${k}/`)}" class="${activeCat === k ? "on" : ""}">${esc(CATS[k].name)}</a>`).join("")}
+  <div class="filters"><a href="${L("/shop/")}" class="${!activeCat ? "on" : ""}">${T.all}</a>${CAT_KEYS.map(k => `<a href="${L(`/shop/${k}/`)}" class="${activeCat === k ? "on" : ""}">${esc(CATS[k].name)}</a>`).join("")}${COL_KEYS.map(k => `<a href="${L(`/shop/${k}/`)}" class="col${activeCat === k ? " on" : ""}">${esc(COLS[k].name)}</a>`).join("")}
   <select class="sort" data-sort aria-label="${T.sort}"><option value="">${T.sortFeatured}</option><option value="asc">${T.priceAsc}</option><option value="desc">${T.priceDesc}</option></select></div>
   <div class="grid" data-grid>${list.map((p, i) => card(p, i < 4)).join("")}</div>
 </section>${joinBand}`;
   W("shop", { title: T.shopTitle, desc: T.shopDesc, active: "shop", body: shopBody(products, T.allPieces, T.allPiecesText(products.length)) });
   for (const k of CAT_KEYS) W(`shop/${k}`, { title: T.catTitles[k], desc: CATS[k].blurb, active: "shop", body: shopBody(products.filter(p => p.cat === k), CATS[k].name, CATS[k].blurb, k) });
+  for (const k of COL_KEYS) W(`shop/${k}`, { title: COLS[k].title, desc: COLS[k].desc, active: "shop", body: shopBody(products.filter(p => (p.sym || []).includes(k)), COLS[k].name, COLS[k].blurb, k) });
 
   // ---------- PRODUCT PAGES ----------
   for (const p of products) {
-    const thumbs = Array.from({ length: Math.max(imgCount(p), cfg.imagesPerProduct) }, (_, i) => i + 1);
-    const related = products.filter(x => x.cat === p.cat && x.slug !== p.slug).slice(0, 4);
-    const priceText = (p.priceFrom ? T.from : "") + money(p.price);
+    const thumbs = Array.from({ length: p.emblem ? imgCount(p) : Math.max(imgCount(p), cfg.imagesPerProduct) }, (_, i) => i + 1);
+    const ask = onRequest(p);
+    const related = [...(p.related || []).map(s => products.find(x => x.slug === s)).filter(Boolean), ...products.filter(x => x.cat === p.cat && x.slug !== p.slug && !(p.related || []).includes(x.slug))].slice(0, 4);
+    const priceText = ask ? T.onRequest : (p.priceFrom ? T.from : "") + money(p.price);
     const ld = { "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.desc, image: thumbs.filter(n => n <= imgCount(p)).map(n => cfg.siteUrl + imgUrl(p, n)), url: cfg.siteUrl + L(`/shop/p/${p.slug}/`),
       sku: p.slug, brand: { "@type": "Brand", name: cfg.name }, offers: { "@type": "Offer", url: cfg.siteUrl + L(`/shop/p/${p.slug}/`), priceCurrency: "USD", price: p.price, availability: "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition", shippingDetails: shippingLd(p.price), hasMerchantReturnPolicy: returnLd(cfg.siteUrl + L("/legal/shipping-returns/")) } };
@@ -234,7 +245,8 @@ ${joinBand}
       { "@type": "ListItem", position: 1, name: T.nav.shop, item: cfg.siteUrl + L("/shop/") },
       { "@type": "ListItem", position: 2, name: CATS[p.cat].name, item: cfg.siteUrl + L(`/shop/${p.cat}/`) },
       { "@type": "ListItem", position: 3, name: p.name, item: cfg.siteUrl + L(`/shop/p/${p.slug}/`) }] };
-    W(`shop/p/${p.slug}`, { title: `${p.name} – ${CATS[p.cat].name}`, desc: [T.prodDescTail, T.prodDescTailShort].map(f => `${p.desc} ${f(money(p.price))}`).find(d => d.length <= 160) || `${p.desc} ${T.prodDescTail(money(p.price))}`, ld: crumbs, active: "shop", body: `
+    const [lead, ...more] = p.desc.split("\n\n");
+    W(`shop/p/${p.slug}`, { title: p.seoTitle || `${p.name} – ${CATS[p.cat].name}`, fullTitle: p.seoTitle && p.seoTitle.includes(" | ") ? p.seoTitle : undefined, desc: p.meta || [T.prodDescTail, T.prodDescTailShort].map(f => `${p.desc} ${f(money(p.price))}`).find(d => d.length <= 160) || `${p.desc} ${T.prodDescTail(money(p.price))}`, ld: crumbs, active: "shop", body: `
 <section class="wrap product">
   <div class="gallery">
     <div class="main-img" data-main>${img(p, 1, "", "high")}</div>
@@ -244,20 +256,22 @@ ${joinBand}
     <a class="crumb" href="${L(`/shop/${p.cat}/`)}">← ${esc(CATS[p.cat].name)}</a>
     <h1>${esc(p.name)}</h1>
     <p class="price big">${priceText}</p>
-    <p class="desc">${esc(p.desc)}</p>
-    ${p.cat === "rings" && !p.priceFrom ? `<label class="field">${T.ringSize}<select data-size>${[7, 8, 9, 10, 11, 12, 13].map(s => `<option${s === 9 ? " selected" : ""}>${s}</option>`).join("")}</select></label>` : ""}
-    ${p.priceFrom ? `<a class="btn gold full" href="${wa(T.waQuote(p.name))}" target="_blank" rel="noopener">${T.requestQuote}</a>` :
+    <p class="desc">${esc(lead)}</p>${more.map(t => `<p class="desc-more">${esc(t)}</p>`).join("")}
+    ${p.cat === "rings" && !p.priceFrom && !ask ? `<label class="field">${T.ringSize}<select data-size>${[7, 8, 9, 10, 11, 12, 13].map(s => `<option${s === 9 ? " selected" : ""}>${s}</option>`).join("")}</select></label>` : ""}
+    ${ask ? `<a class="btn gold full" href="${wa(T.waOnRequest(p.name))}" target="_blank" rel="noopener">${WA_ICON} ${T.orderOnRequest}</a>` :
+      p.priceFrom ? `<a class="btn gold full" href="${wa(T.waQuote(p.name))}" target="_blank" rel="noopener">${T.requestQuote}</a>` :
       `<label class="field">${T.quantity}<input type="number" min="1" value="1" data-qty></label>
        <button class="btn gold full" data-add='${esc(JSON.stringify({ slug: p.slug, name: p.name, price: p.price }))}'>${T.addToCart}</button>`}
-    <a class="btn wa full mt" href="${wa(T.waInterested(p.name, priceText))}" target="_blank" rel="noopener">${WA_ICON} ${T.askOrderWa}</a>
+    ${ask ? "" : `<a class="btn wa full mt" href="${wa(T.waInterested(p.name, priceText))}" target="_blank" rel="noopener">${WA_ICON} ${T.askOrderWa}</a>`}
     <p class="help-line">${esc(T.sizeHelp)}</p>
+    ${(g => g ? `<p class="help-line">✦ ${esc(T.symbolStory)} <a href="${L(`/archive/${g.slug}/`)}">${esc(g.title)}</a></p>` : "")(p.guide && articles.find(a => a.slug === p.guide))}
     <p class="join-nudge">✦ ${esc(T.joinBand[0])}. <a href="${L("/membership/")}">${T.joinFree}</a></p>
-    <ul class="assurances">${T.assurances.map(a => `<li>${esc(a)}</li>`).join("")}</ul>
+    <ul class="assurances">${(ask ? T.assurancesOnRequest : T.assurances).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
     ${p.prop65 ? `<p class="fine warn">${esc(T.prop65)}</p>` : ""}
   </div>
 </section>
 <section class="wrap section"><div class="section-head"><h2>${T.youMayLike}</h2></div><div class="grid">${related.map(p => card(p)).join("")}</div></section>
-<script type="application/ld+json">${JSON.stringify(ld)}</script>` });
+${ask ? "" : `<script type="application/ld+json">${JSON.stringify(ld)}</script>`}` });
   }
 
   // ---------- CART ----------
@@ -318,7 +332,7 @@ ${a.faq.map(([q, ans]) => `  <details><summary>${esc(q)}</summary><p>${esc(ans)}
     W(`archive/${a.slug}`, { title: a.title, fullTitle: a.seoTitle, desc: a.desc || a.teaser, active: "archive", ld, lastmod: a.updated || a.date, body: `
 <article class="wrap narrow article"><a class="crumb" href="${L("/archive/")}">← ${T.aTitle}</a><h1>${esc(a.title)}</h1><p class="lead">${esc(a.teaser)}</p>
 ${bodyHtml}
-<div class="article-cta"><p>${T.inspired}</p><a class="btn gold" href="${L(`/shop/${c}/`)}">${esc(T.shopCat(CATS[c].name))}</a></div></article>` });
+<div class="article-cta"><p>${T.inspired}</p><a class="btn gold" href="${L(`/shop/${c}/`)}">${esc(T.shopCat((CATS[c] || COLS[c]).name))}</a></div></article>` });
   }
   W("archive/cipher", { title: T.cipherOfMonth, desc: T.cipherDesc, active: "archive", body: `
 <section class="wrap narrow article center"><a class="crumb" href="${L("/archive/")}">← ${T.aTitle}</a><h1>${T.cipherOfMonth}</h1>
@@ -378,12 +392,19 @@ if (fs.existsSync(IMG_DIR)) fs.cpSync(IMG_DIR, path.join(OUT, "products"), { rec
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
 for (const f of fs.readdirSync(path.join(__dirname, "assets"))) fs.copyFileSync(path.join(__dirname, "assets", f), path.join(OUT, "assets", f));
 for (const lang of ["fr", "pt"]) fs.writeFileSync(path.join(OUT, placeholderFile(lang)), placeholderSvg(I18N[lang].ph));
+// Emblem cards (illustrations, not photos) for sourced-to-order pieces: data/emblems.js drawings in the placeholder's style.
+{
+  const EMB = require("./data/emblems");
+  fs.mkdirSync(path.join(OUT, "assets", "emblems"), { recursive: true });
+  const used = new Set(baseProducts.filter(p => p.emblem).map(p => p.emblem));
+  for (const k of used) { if (!EMB[k]) throw new Error("Unknown emblem: " + k); for (const lang of LANGS) fs.writeFileSync(path.join(OUT, emblemFile(k, lang)), EMB.card(EMB[k], I18N[lang].emblemLines)); }
+}
 fs.writeFileSync(path.join(OUT, "assets", "favicon.svg"), LOGO.replace('class="logo-mark"', 'xmlns="http://www.w3.org/2000/svg" style="color:#c9a24a"'));
 
 // Server-side catalogue for checkout (prices can't be changed by the browser)
 fs.mkdirSync(path.join(__dirname, "functions"), { recursive: true });
 fs.writeFileSync(path.join(__dirname, "functions", "_catalog.js"),
-  "export default " + JSON.stringify(Object.fromEntries(baseProducts.filter(p => !p.priceFrom).map(p => [p.slug, { name: p.name, price: p.price }])), null, 1) + ";\n");
+  "export default " + JSON.stringify(Object.fromEntries(baseProducts.filter(p => !p.priceFrom && !onRequest(p)).map(p => [p.slug, { name: p.name, price: p.price }])), null, 1) + ";\n");
 
 // Image manifest: where each photo must be uploaded in R2
 fs.writeFileSync(path.join(__dirname, "image-manifest.csv"),

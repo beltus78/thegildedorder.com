@@ -144,3 +144,4 @@ img.is-ph{object-fit:cover}
 @media(max-width:960px){.steps,.join-inner{grid-template-columns:1fr}.join.inline{flex-direction:column}}
 
 .ship-to{display:flex;flex-direction:column;gap:6px;margin:14px 0 8px;font-size:.9rem}.ship-to select{background:#111;color:inherit;border:1px solid rgba(212,175,55,.4);border-radius:8px;padding:10px}
+.desc-more{font-size:.98rem;line-height:1.65;color:var(--text);margin:.6rem 0}.filters a.col{border-style:dashed}

@@ -11,6 +11,7 @@
   document.querySelectorAll("[data-add]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var p = JSON.parse(btn.getAttribute("data-add"));
+      if (!(Number(p.price) > 0)) return; // never add a piece without a real price
       var qty = Math.max(1, parseInt((document.querySelector("[data-qty]") || {}).value || 1, 10));
       var sizeEl = document.querySelector("[data-size]");
       var size = sizeEl ? sizeEl.value : "";
@@ -41,7 +42,7 @@
     var original = Array.prototype.slice.call(grid.children);
     sort.addEventListener("change", function () {
       var items = original.slice();
-      if (sort.value) items.sort(function (a, b) { var d = a.dataset.price - b.dataset.price; return sort.value === "asc" ? d : -d; });
+      if (sort.value) items.sort(function (a, b) { var x = a.dataset.price, y = b.dataset.price; if (!x || !y) return (!x) - (!y); var d = x - y; return sort.value === "asc" ? d : -d; }); // "price on request" cards (no data-price) go last
       items.forEach(function (el) { grid.appendChild(el); });
     });
   }

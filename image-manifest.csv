@@ -15,6 +15,9 @@ product,photos,folder
 "Obsidian Tungsten Dome Ring",2,images/products/obsidian-tungsten-dome-ring/
 "Retro Emblem Steel Ring",2,images/products/retro-emblem-steel-ring/
 "Custom Blue Lodge Ring",0,images/products/custom-blue-lodge-ring/
+"Ouroboros Ring",0,images/products/ouroboros-ring/
+"Templar Cross Signet Ring",0,images/products/templar-cross-signet-ring/
+"Memento Mori Skull Ring",0,images/products/memento-mori-skull-ring/
 "Witches' Knot & Quartz Pendant",0,images/products/witches-knot-and-quartz-pendant/
 "Sterling Witches' Knot Pendant",3,images/products/sterling-witches-knot-pendant/
 "Talisman of Good Fortune",2,images/products/talisman-of-good-fortune/
@@ -26,6 +29,11 @@ product,photos,folder
 "Talisman of Love",0,images/products/talisman-of-love/
 "Pentacle Pendant",2,images/products/pentacle-pendant/
 "Onyx Bat Pentagram Pendant",0,images/products/onyx-bat-pentagram-pendant/
+"Square & Compass Pendant",0,images/products/square-and-compass-pendant/
+"Templar Cross Pattée Pendant",0,images/products/templar-cross-pattee-pendant/
+"Ouroboros Pendant",0,images/products/ouroboros-pendant/
+"Flower of Life Pendant",0,images/products/flower-of-life-pendant/
+"Metatron Cube Pendant",0,images/products/metatron-cube-pendant/
 "Eye & Ouroboros Pendant",0,images/products/eye-and-ouroboros-pendant/
 "Copper & Opalite Eye Necklace",3,images/products/copper-and-opalite-eye-necklace/
 "Oracle Eye Charm Necklace",3,images/products/oracle-eye-charm-necklace/
@@ -35,10 +43,14 @@ product,photos,folder
 "Sterling Eye Pendant",2,images/products/sterling-eye-pendant/
 "Glass Eye Charm",4,images/products/glass-eye-charm/
 "Eye Necklace Gift Card",2,images/products/eye-necklace-gift-card/
+"All-Seeing Eye Ring",0,images/products/all-seeing-eye-ring/
+"All-Seeing Eye Earrings",0,images/products/all-seeing-eye-earrings/
 "Square & Compass Tie Chain",2,images/products/square-and-compass-tie-chain/
 "Black Enamel Emblem Cufflinks",2,images/products/black-enamel-emblem-cufflinks/
 "Silver & Black Emblem Cufflinks",2,images/products/silver-and-black-emblem-cufflinks/
 "Templar Shield Tie Slide",2,images/products/templar-shield-tie-slide/
+"Square & Compass Lapel Pin",0,images/products/square-and-compass-lapel-pin/
+"Square & Compass Cufflinks",0,images/products/square-and-compass-cufflinks/
 "Cathedral Hexagon Votive",3,images/products/cathedral-hexagon-votive/
 "Onyx Pyramid Candle Holders",0,images/products/onyx-pyramid-candle-holders/
 "Sacred Geometry Sphere Stand",3,images/products/sacred-geometry-sphere-stand/
@@ -47,3 +59,4 @@ product,photos,folder
 "Geometric Mosaic Candle Holder",2,images/products/geometric-mosaic-candle-holder/
 "Pentagram Spell Candle Holder",2,images/products/pentagram-spell-candle-holder/
 "Raven Chalice Candle Holder",0,images/products/raven-chalice-candle-holder/
+"Flower of Life Wall Art",0,images/products/flower-of-life-wall-art/
