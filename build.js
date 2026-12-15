@@ -311,7 +311,10 @@ ${articles.map(a => `<a class="article-card reveal" href="${L(`/archive/${a.slug
 ${a.faq.map(([q, ans]) => `  <details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join("\n")}
 </section>` : "";
     const ld = faqHtml ? { "@context": "https://schema.org", "@graph": [{ ...artLd, "@context": undefined }, { "@type": "FAQPage", mainEntity: a.faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) }] } : artLd;
-    const bodyHtml = a.body.map(p => p === "{{faq}}" ? faqHtml : p.startsWith("## ") ? `<h2>${artInline(p.slice(3))}</h2>` : `<p>${artInline(p)}</p>`).join("") + (a.body.includes("{{faq}}") ? "" : faqHtml);
+    // Optional "Shop this symbol" row (`products`: product slugs): rendered where the body has "{{products}}" (else before the FAQ/end).
+    const picks = (a.products || []).map(s => products.find(p => p.slug === s)).filter(Boolean);
+    const prodHtml = picks.length ? `<section class="shop-symbol"><h2>${esc(T.shopSymbol)}</h2><div class="grid">${picks.map(p => card(p)).join("")}</div></section>` : "";
+    const bodyHtml = a.body.map(p => p === "{{products}}" ? prodHtml : p === "{{faq}}" ? faqHtml : p.startsWith("## ") ? `<h2>${artInline(p.slice(3))}</h2>` : `<p>${artInline(p)}</p>`).join("") + (a.body.includes("{{products}}") ? "" : prodHtml) + (a.body.includes("{{faq}}") ? "" : faqHtml);
     W(`archive/${a.slug}`, { title: a.title, fullTitle: a.seoTitle, desc: a.desc || a.teaser, active: "archive", ld, lastmod: a.updated || a.date, body: `
 <article class="wrap narrow article"><a class="crumb" href="${L("/archive/")}">← ${T.aTitle}</a><h1>${esc(a.title)}</h1><p class="lead">${esc(a.teaser)}</p>
 ${bodyHtml}
