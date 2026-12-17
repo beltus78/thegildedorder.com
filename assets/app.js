@@ -1,3 +1,5 @@
+/* GA4: count every WhatsApp click (wa.me / api.whatsapp.com links, and window.trackWhatsApp() for buttons that open WhatsApp from code). Never blocks the click. */
+(function(){if(window.__waTrack)return;window.__waTrack=1;window.trackWhatsApp=function(u,t){try{if(typeof window.gtag==='function')window.gtag('event','whatsapp_click',{link_url:String(u||'').split('?')[0],link_text:String(t||'').trim().slice(0,60),page_path:location.pathname,transport_type:'beacon'})}catch(e){}};document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/wa\.me\/|whatsapp\.com\/|^whatsapp:/i.test(h))window.trackWhatsApp(h,a.innerText||a.getAttribute('aria-label'))},true)})();
 (function () {
   var T = window.I18N || {};
   function f(str, o) { return String(str).replace(/\{(\w+)\}/g, function (_, k) { return o[k] == null ? "" : o[k]; }); }
@@ -89,7 +91,7 @@
   // Forms → WhatsApp
   var WA = T.wa;
   function ga(n, p) { try { if (typeof window.gtag === "function") window.gtag("event", n, p || {}); } catch (_) {} }
-  function openWa(text, kind) { ga("generate_lead", { lead_type: kind || "whatsapp" }); if (window.gtagWa) window.gtagWa(); window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank", "noopener"); }
+  function openWa(text, kind) { ga("generate_lead", { lead_type: kind || "whatsapp" }); if (window.trackWhatsApp) window.trackWhatsApp("https://wa.me/" + WA, kind || "whatsapp"); if (window.gtagWa) window.gtagWa(); window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank", "noopener"); }
   document.querySelectorAll("[data-join]").forEach(function (jf) {
     jf.addEventListener("submit", function (e) {
       e.preventDefault();

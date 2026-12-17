@@ -102,3 +102,5 @@ Content for SEO lives in data/content.js + data/articles.i18n.js (Archive articl
 - Archive "Shop this symbol" rows: square-and-compass (now signets + pendant, lapel pin, cufflinks, tie chain), eye-of-providence (eye ring, earrings, dainty charm, amulet; placed before the FAQ), ouroboros, knights-templar, memento-mori, sacred-geometry. Article dates unchanged.
 - Checked locally: 272 sitemap URLs all 200; every new page one H1, title ≤65, meta 140–160, canonical, WhatsApp button, listed on its category page and in the sitemap; all 233 internal links/images on new pages 200.
 - Left out: pentagram pendant (four pentagram/pentacle pendants already listed; another would duplicate), more square & compass rings (six already).
+
+- 2026-12-17: GA4 WhatsApp tracking — every click on a WhatsApp link (wa.me / api.whatsapp.com) or WhatsApp button now sends the event whatsapp_click (link_url, link_text, page_path). GA tag and consent setup unchanged.
