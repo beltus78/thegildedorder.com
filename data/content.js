@@ -3,7 +3,7 @@ exports.articles = [
   {
     slug: "eye-of-providence",
     date: "2026-11-16",
-    updated: "2026-12-11",
+    updated: "2026-12-18",
     title: "The Eye of Providence: Meaning of the All-Seeing Eye",
     seoTitle: "Eye of Providence Meaning: The All-Seeing Eye Explained",
     desc: "All-seeing eye meaning: the Eye of Providence in Christian art, the 1782 US Great Seal, later Masonic use, whether to wear it, and how to style or gift one.",
@@ -14,6 +14,9 @@ exports.articles = [
       "The all-seeing eye, an eye set inside a triangle and surrounded by rays of light, is properly called the Eye of Providence. You can find it on church ceilings, on the back of the US one-dollar bill and on necklaces around the world. This guide explains where the symbol really comes from, what it means, whether it is OK to wear one, and how to style or give an eye pendant.",
       "## What the Eye of Providence means",
       "In its original setting the symbol is Christian. 'Providence' means God's care and guidance over the world. The triangle stands for the Trinity of Father, Son and Holy Spirit, the eye for a God who sees and watches over everyone, and the rays for divine light or glory. The image draws on Bible verses such as Proverbs 15:3, 'The eyes of the Lord are in every place', and Psalm 33:18, which speaks of the Lord's eye resting on those who hope in him.",
+      "## What does a triangle with an eye mean?",
+      "If you have seen an eye inside a triangle and wondered what it is, the answer is almost always the Eye of Providence. Read it piece by piece: the triangle, with three equal sides, was a common Christian sign of the Trinity; the eye stands for God seeing and caring for the world; the rays around it stand for divine light. The symbol says 'you are seen and looked after', not 'you are being spied on'.",
+      "When the triangle sits on top of a pyramid, you are looking at the reverse of the US Great Seal described below. Charles Thomson's notes say the unfinished pyramid signifies strength and duration, and the eye above it Providence. Names such as 'Illuminati eye' or 'Masonic eye' came much later and do not describe where the image began. Today an eye in a triangle is also a popular graphic motif on tattoos, album covers and logos, where it carries whatever meaning the designer gives it, usually awareness or insight.",
       "## From Renaissance altarpieces to church ceilings",
       "Eyes stood for watchfulness and divine presence in many older cultures, the Egyptian Eye of Horus being the best known, but historians treat these as separate traditions rather than a direct ancestor. The eye-in-a-triangle form belongs to European Christian art. Jacopo Pontormo's Supper at Emmaus, painted in 1525 and now in the Uffizi in Florence, is often cited as an early painted example: a single eye inside a triangle looks down on Christ and his disciples.",
       "The image became common in the 1600s and 1700s. It was carved and painted above altars, on pulpits and ceilings and in devotional books, in Catholic and Protestant Europe alike and later in churches across the Americas. It also reached official art: Jean-Jacques-François Le Barbier's painting of the 1789 French Declaration of the Rights of Man and of the Citizen is crowned by a radiant eye in a triangle.",
@@ -37,6 +40,7 @@ exports.articles = [
       "Membership of The Gilded Order is free and includes every Archive story and updates on new pieces; [join here](/membership/). If you need help choosing a piece or with delivery to your country, [contact us](/contact/) and we will answer on WhatsApp."
     ],
     faq: [
+      ["What does a triangle with an eye in the middle mean?", "It is the Eye of Providence: the triangle stands for the Christian Trinity, the eye for God watching over and guiding the world, and the rays for divine light. On top of a pyramid, as on the US one-dollar bill, it is the reverse of the Great Seal of 1782."],
       ["What does the all-seeing eye mean?", "In Christian art, the Eye of Providence stands for God watching over and guiding the world, and the triangle stands for the Trinity. Today many people wear it as a symbol of awareness, conscience and seeing beyond appearances."],
       ["Is the all-seeing eye a Masonic symbol?", "Freemasons use an all-seeing eye, documented from the 1790s, but the symbol is older: it was common in Christian art in the 1600s and appeared on the US Great Seal in 1782. It is a shared symbol that no single group owns."],
       ["Why is the eye on the US dollar bill?", "It is part of the reverse of the Great Seal of the United States, approved in 1782. Charles Thomson explained the eye as a reference to Providence favouring the American cause. It has been printed on the one-dollar bill since 1935."],

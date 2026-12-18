@@ -93,7 +93,7 @@ for (const lang of LANGS) {
   const T = I18N[lang];
   const pre = lang === "en" ? "" : `/${lang}`;
   const L = p => pre + p;                 // localise an internal link
-  const CATS = Object.fromEntries(CAT_KEYS.map(k => [k, { name: T.cats[k][0], blurb: T.cats[k][1] }]));
+  const CATS = Object.fromEntries(CAT_KEYS.map(k => [k, { name: T.cats[k][0], blurb: T.cats[k][1], guide: T.cats[k][2] }]));
   const products = baseProducts.map(p => lang === "en" ? p : { ...p, name: PT[p.slug][lang][0], desc: PT[p.slug][lang][1], meta: PT[p.slug][lang][2], seoTitle: PT[p.slug][lang][3] });
   // Collections (symbol views across categories): products carry `sym: [key]`; names/blurbs in data/i18n.js `cols`.
   const COLS = Object.fromEntries(COL_KEYS.map(k => [k, { name: T.cols[k][0], blurb: T.cols[k][1], title: T.cols[k][2], desc: T.cols[k][3] }]));
@@ -221,15 +221,15 @@ ${joinBand}
 <section class="wrap section honest"><h2>${T.honestH}</h2><p>${esc(T.honestP(cfg.whatsappDisplay))}</p></section>` });
 
   // ---------- SHOP ----------
-  const shopBody = (list, heading, blurb, activeCat) => `
-<section class="page-head"><div class="wrap"><p class="eyebrow">${T.shopEyebrow}</p><h1>${esc(heading)}</h1><p class="lead">${esc(blurb)}</p></div></section>
+  const shopBody = (list, heading, blurb, activeCat, guideSlug) => `
+<section class="page-head"><div class="wrap"><p class="eyebrow">${T.shopEyebrow}</p><h1>${esc(heading)}</h1><p class="lead">${esc(blurb)}</p>${(g => g ? `<p class="help-line">✦ ${esc(T.symbolStory)} <a href="${L(`/archive/${g.slug}/`)}">${esc(g.title)}</a></p>` : "")(guideSlug && articles.find(a => a.slug === guideSlug))}</div></section>
 <section class="wrap section">
   <div class="filters"><a href="${L("/shop/")}" class="${!activeCat ? "on" : ""}">${T.all}</a>${CAT_KEYS.map(k => `<a href="${L(`/shop/${k}/`)}" class="${activeCat === k ? "on" : ""}">${esc(CATS[k].name)}</a>`).join("")}${COL_KEYS.map(k => `<a href="${L(`/shop/${k}/`)}" class="col${activeCat === k ? " on" : ""}">${esc(COLS[k].name)}</a>`).join("")}
   <select class="sort" data-sort aria-label="${T.sort}"><option value="">${T.sortFeatured}</option><option value="asc">${T.priceAsc}</option><option value="desc">${T.priceDesc}</option></select></div>
   <div class="grid" data-grid>${list.map((p, i) => card(p, i < 4)).join("")}</div>
 </section>${joinBand}`;
   W("shop", { title: T.shopTitle, desc: T.shopDesc, active: "shop", body: shopBody(products, T.allPieces, T.allPiecesText(products.length)) });
-  for (const k of CAT_KEYS) W(`shop/${k}`, { title: T.catTitles[k], desc: CATS[k].blurb, active: "shop", body: shopBody(products.filter(p => p.cat === k), CATS[k].name, CATS[k].blurb, k) });
+  for (const k of CAT_KEYS) W(`shop/${k}`, { title: T.catTitles[k], desc: CATS[k].blurb, active: "shop", body: shopBody(products.filter(p => p.cat === k), CATS[k].name, CATS[k].blurb, k, CATS[k].guide) });
   for (const k of COL_KEYS) W(`shop/${k}`, { title: COLS[k].title, desc: COLS[k].desc, active: "shop", body: shopBody(products.filter(p => (p.sym || []).includes(k)), COLS[k].name, COLS[k].blurb, k) });
 
   // ---------- PRODUCT PAGES ----------
