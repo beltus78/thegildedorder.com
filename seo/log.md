@@ -112,3 +112,8 @@ Content for SEO lives in data/content.js + data/articles.i18n.js (Archive articl
 - Checked locally: build 272 pages, changed pages 200 / one H1 / title / description / canonical; all internal links on them and all sitemap URLs 200; FAQPage present.
 - Competitors: PT results are symbol dictionaries (significados.com.br "símbolos associados aos illuminati") and news listicles of Masonic symbols; FR results are stock-image pages and English symbolism blogs — no shop answers the question with a clear history. Product gap (still): no men's heavier eye pendant in steel, no gold-plated Eye of Providence medallion with a stated finish.
 - Next: SD 82/83 + CW 63 (memento mori PT/FR direct answer + FAQ + internal links), CW 11 (ouroboros full guide), SD 90/CW 64 (rings block on /south-africa/), SD 84 (home title/brand CTR).
+
+## 2026-12-21 — Site check (deep)
+- Build OK (`node build.js`: 61 products × 3 languages, 272 pages). Local crawl of all 272 sitemap URLs and live crawl of the same 272: all 200, one H1 each, unique titles ≤65, descriptions 100–165, canonicals correct, hreflang targets exist, og:title/description/image present, every JSON-LD block parses, no Product markup without offers, all 398 internal links/images/assets 200, img alt present, no placeholders or mixed http:// assets. /cart/, /thank-you/, 404 noindex as intended; robots.txt + sitemap valid; dist/_headers present.
+- Live: home 0.68 s, robots/sitemap 200; http:// and www → https://thegildedorder.com/ in one 301; HSTS, X-Frame-Options, nosniff, referrer policy served; TLS valid to 2027-01-17; GA4 G-4BPXTCV91N in live home HTML; ga() calls still in assets/app.js. Live sitemap and home HTML identical to the local build.
+- No problems found; no site changes.
