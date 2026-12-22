@@ -160,11 +160,11 @@ module.exports = {
     fr: ["L’Ouroboros", "Le serpent qui se mord la queue, des tombeaux égyptiens à l’alchimie.", [
       "L’une des plus anciennes images connues d’un serpent se mordant la queue a été trouvée dans le tombeau de Toutânkhamon, vers le XIVe siècle av. J.-C. Elle entourait une figure sur l’une des chapelles dorées qui protégeaient le corps du roi.",
       "Les alchimistes grecs en ont ensuite fait une image centrale. Dans un célèbre dessin alchimique ancien, le serpent entoure les mots « le tout est un ». Il représentait les cycles sans fin : création et destruction, commencement et fin.",
-      "Le psychologue Carl Jung y voyait un symbole du soi, qui se nourrit et se renouvelle. Porté aujourd’hui, il rappelle que chaque fin fait place à quelque chose de nouveau, un cousin du latin [memento mori](/archive/memento-mori/), qui nous invite à nous souvenir que notre temps est compté."]],
+      "Le psychologue Carl Jung y voyait un symbole du soi, qui se nourrit et se renouvelle. Porté aujourd’hui, il rappelle que chaque fin fait place à quelque chose de nouveau, un cousin du latin [memento mori](/archive/memento-mori/), qui nous invite à nous souvenir que notre temps est compté."], "Signification de l’ouroboros, le serpent qui se mord la queue : du tombeau de Toutânkhamon à l’alchimie grecque et à Jung, et son sens en bijou aujourd’hui."],
     pt: ["O Ouroboros", "A serpente que morde a própria cauda, das tumbas egípcias à alquimia.", [
       "Uma das imagens mais antigas de uma serpente mordendo a própria cauda foi encontrada no túmulo de Tutancâmon, por volta do século XIV a.C. Ela envolvia uma figura num dos santuários dourados que protegiam o corpo do rei.",
       "Mais tarde, os alquimistas gregos fizeram do ouroboros uma imagem central. Num famoso desenho alquímico antigo, a serpente envolve as palavras \"o todo é um\". Ela representava ciclos sem fim: criação e destruição, começo e fim.",
-      "O psicólogo Carl Jung via nela um símbolo do eu, que se alimenta e se renova. Usada hoje, lembra que todo fim abre espaço para algo novo, parente do latim [memento mori](/archive/memento-mori/), que nos pede para lembrar que o nosso tempo é limitado."]]
+      "O psicólogo Carl Jung via nela um símbolo do eu, que se alimenta e se renova. Usada hoje, lembra que todo fim abre espaço para algo novo, parente do latim [memento mori](/archive/memento-mori/), que nos pede para lembrar que o nosso tempo é limitado."], "Significado do ouroboros, a serpente que morde a própria cauda: do túmulo de Tutancâmon à alquimia grega e a Jung, e o que ela simboliza numa joia hoje."]
   },
   "the-pentagram": {
     fr: ["Le Pentagramme", "Une étoile à cinq branches à l’histoire bien plus ancienne et plus douce que ne le suggèrent les films.", [
@@ -190,11 +190,11 @@ module.exports = {
     fr: ["Les Templiers", "Moines guerriers, chute brutale et sept siècles de légende.", [
       "L’ordre du Temple est fondé vers 1119 pour protéger les pèlerins en route vers Jérusalem. Il devient l’une des organisations les plus puissantes de l’Europe médiévale, avec des terres, des châteaux et une forme précoce de banque.",
       "En 1307, le roi de France Philippe IV, endetté envers l’ordre, fait arrêter ses membres sur des accusations que la plupart des historiens jugent aujourd’hui inventées. Le pape Clément V dissout l’ordre en 1312, et son dernier grand maître meurt sur le bûcher en 1314.",
-      "Cette chute soudaine a laissé des questions que les écrivains comblent depuis avec des histoires de trésor perdu, de savoir caché et de survie secrète. L’histoire réelle est déjà assez dramatique."]],
+      "Cette chute soudaine a laissé des questions que les écrivains comblent depuis avec des histoires de trésor perdu, de savoir caché et de survie secrète. L’histoire réelle est déjà assez dramatique."], "Qui étaient les Templiers ? Fondés vers 1119 pour protéger les pèlerins, banquiers du Moyen Âge, arrêtés en 1307 et dissous en 1312 : la vraie histoire."],
     pt: ["Os Cavaleiros Templários", "Monges guerreiros, uma queda repentina e sete séculos de lenda.", [
       "Os Cavaleiros Templários foram fundados por volta de 1119 para proteger os peregrinos a caminho de Jerusalém. Tornaram-se uma das organizações mais poderosas da Europa medieval, com terras, castelos e uma forma primitiva de banco.",
       "Em 1307 o rei Filipe IV da França, que devia dinheiro à ordem, mandou prender seus membros com acusações que a maioria dos historiadores hoje considera inventadas. O papa Clemente V dissolveu a ordem em 1312, e seu último grão-mestre foi queimado na fogueira em 1314.",
-      "A queda repentina deixou perguntas que os escritores preenchem desde então com histórias de tesouros perdidos, conhecimento oculto e sobrevivência secreta. A história real já é dramática o bastante."]]
+      "A queda repentina deixou perguntas que os escritores preenchem desde então com histórias de tesouros perdidos, conhecimento oculto e sobrevivência secreta. A história real já é dramática o bastante."], "Quem foram os Cavaleiros Templários? Fundados por volta de 1119 para proteger peregrinos, banqueiros da Europa medieval, presos em 1307 e dissolvidos em 1312."]
   },
   "memento-mori": {
     fr: ["Memento mori : sens, histoire et comment porter une bague tête de mort", "Deux mots latins, « souviens-toi que tu vas mourir », devenus l’un des plus anciens motifs de la bijouterie.", [

@@ -102,6 +102,8 @@ exports.articles = [
     date: "2026-11-16",
     title: "The Ouroboros",
     seoTitle: "Ouroboros Meaning: The Snake Eating Its Own Tail",
+    updated: "2026-12-23",
+    desc: "Ouroboros meaning: the snake eating its own tail, from Tutankhamun's tomb to Greek alchemy's 'the all is one' and Jung, and what it means as jewellery today.",
     teaser: "The serpent that eats its own tail, from Egyptian tombs to alchemy.",
     products: ["ouroboros-pendant", "ouroboros-ring", "eye-and-ouroboros-pendant"],
     body: [
@@ -140,6 +142,8 @@ exports.articles = [
     date: "2026-11-16",
     title: "The Knights Templar",
     seoTitle: "Who Were the Knights Templar? History of the Order",
+    updated: "2026-12-23",
+    desc: "Who were the Knights Templar? Founded around 1119 to guard pilgrims, bankers of medieval Europe, arrested in 1307 and dissolved in 1312: the real history.",
     teaser: "Warrior monks, a sudden downfall and seven centuries of legend.",
     products: ["templar-cross-pattee-pendant", "templar-cross-signet-ring", "templar-shield-tie-slide"],
     body: [
