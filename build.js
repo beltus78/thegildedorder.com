@@ -189,8 +189,10 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
     .map(s => products.find(p => p.slug === s)).filter(Boolean);
   // prefer pieces that have photos; top up with other photographed pieces
   const withPhotos = (list, n) => { const ok = list.filter(p => imgCount(p) > 0); for (const p of products) { if (ok.length >= n) break; if (imgCount(p) > 0 && !ok.includes(p)) ok.push(p); } return ok.slice(0, n); };
+  // Archive stories shown on the home page (the best-searched pieces; also linked from /archive/).
+  const HOME_ARTICLES = ["eye-of-providence", "square-and-compass", "memento-mori"];
   W("", { fullTitle: T.homeTitle, desc: T.homeDesc, ld: { "@context": "https://schema.org", "@graph": [
-    { "@type": "Organization", name: cfg.name, url: cfg.siteUrl, logo: cfg.siteUrl + "/assets/favicon.svg", contactPoint: { "@type": "ContactPoint", telephone: "+" + cfg.whatsapp, contactType: "customer service", availableLanguage: ["English", "French", "Portuguese"] }, address: { "@type": "PostalAddress", ...cfg.postal } },
+    { "@type": "Organization", name: cfg.name, alternateName: "Gilded Order", description: T.homeDesc, url: cfg.siteUrl, logo: cfg.siteUrl + "/assets/favicon.svg", contactPoint: { "@type": "ContactPoint", telephone: "+" + cfg.whatsapp, contactType: "customer service", availableLanguage: ["English", "French", "Portuguese"] }, address: { "@type": "PostalAddress", ...cfg.postal } },
     { "@type": "WebSite", name: cfg.name, url: cfg.siteUrl + L("/"), inLanguage: T.htmlLang }] }, body: `
 <section class="hero"><canvas class="dust" data-dust></canvas>${SIGIL}
 <div class="wrap hero-inner">
@@ -213,7 +215,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
   <div class="cat-links">${CAT_KEYS.map(k => `<a href="${L(`/shop/${k}/`)}">${esc(CATS[k].name)}<span>${products.filter(p => p.cat === k).length}</span></a>`).join("")}</div>
 </div></section>
 <section class="wrap section"><div class="section-head"><h2>${T.fromArchive}</h2><a href="${L("/archive/")}">${T.allStories}</a></div>
-<div class="articles">${articles.slice(0, 3).map(a => `<a class="article-card reveal" href="${L(`/archive/${a.slug}/`)}"><h3>${esc(a.title)}</h3><p>${esc(a.teaser)}</p><span>${T.read}</span></a>`).join("")}</div></section>
+<div class="articles">${HOME_ARTICLES.map(s => articles.find(a => a.slug === s)).filter(Boolean).map(a => `<a class="article-card reveal" href="${L(`/archive/${a.slug}/`)}"><h3>${esc(a.title)}</h3><p>${esc(a.teaser)}</p><span>${T.read}</span></a>`).join("")}</div></section>
 ${joinBand}
 <section class="wrap section africa reveal"><h2>${T.africaH}</h2><p>${esc(T.africaP)}</p>
   <div class="country-chips">${COUNTRIES.map(c => `<a href="${c.lang === "en" ? "" : "/" + c.lang}/${c.slug}/" lang="${I18N[c.lang].htmlLang}">${c.country}</a>`).join("")}</div>
@@ -222,7 +224,7 @@ ${joinBand}
 
   // ---------- SHOP ----------
   const shopBody = (list, heading, blurb, activeCat, guideSlug) => `
-<section class="page-head"><div class="wrap"><p class="eyebrow">${T.shopEyebrow}</p><h1>${esc(heading)}</h1><p class="lead">${esc(blurb)}</p>${(g => g ? `<p class="help-line">✦ ${esc(T.symbolStory)} <a href="${L(`/archive/${g.slug}/`)}">${esc(g.title)}</a></p>` : "")(guideSlug && articles.find(a => a.slug === guideSlug))}</div></section>
+<section class="page-head"><div class="wrap"><p class="eyebrow">${T.shopEyebrow}</p><h1>${esc(heading)}</h1><p class="lead">${esc(blurb)}</p>${(gs => gs.length ? `<p class="help-line">✦ ${esc(T.symbolStory)} ${gs.map(g => `<a href="${L(`/archive/${g.slug}/`)}">${esc(g.title)}</a>`).join(" · ")}</p>` : "")([].concat(guideSlug || []).map(s => articles.find(a => a.slug === s)).filter(Boolean))}</div></section>
 <section class="wrap section">
   <div class="filters"><a href="${L("/shop/")}" class="${!activeCat ? "on" : ""}">${T.all}</a>${CAT_KEYS.map(k => `<a href="${L(`/shop/${k}/`)}" class="${activeCat === k ? "on" : ""}">${esc(CATS[k].name)}</a>`).join("")}${COL_KEYS.map(k => `<a href="${L(`/shop/${k}/`)}" class="col${activeCat === k ? " on" : ""}">${esc(COLS[k].name)}</a>`).join("")}
   <select class="sort" data-sort aria-label="${T.sort}"><option value="">${T.sortFeatured}</option><option value="asc">${T.priceAsc}</option><option value="desc">${T.priceDesc}</option></select></div>

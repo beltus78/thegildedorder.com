@@ -107,7 +107,7 @@ exports.articles = [
     body: [
       "One of the earliest known images of a serpent biting its own tail was found in the tomb of Tutankhamun, dating to the 1300s BC. It circled a figure on one of the gilded shrines that protected the king's body.",
       "Greek alchemists later made the ouroboros a key image. In a famous early alchemical drawing, the serpent surrounds the words 'the all is one'. It stood for endless cycles: creation and destruction, beginning and ending.",
-      "The psychologist Carl Jung saw it as a symbol of the self, feeding on and renewing itself. Worn today, it is a reminder that every ending makes room for something new."
+      "The psychologist Carl Jung saw it as a symbol of the self, feeding on and renewing itself. Worn today, it is a reminder that every ending makes room for something new, a cousin of the Latin [memento mori](/archive/memento-mori/), which asks us to remember that our own time is limited."
     ]
   },
   {
@@ -132,7 +132,7 @@ exports.articles = [
     body: [
       "The Emerald Tablet is a short, mysterious text credited to Hermes Trismegistus, a legendary teacher who combined the Greek god Hermes and the Egyptian god Thoth. The oldest surviving versions are in Arabic, from around the 8th to 10th centuries.",
       "Its best-known line is usually summarised as 'as above, so below': the patterns of the heavens are repeated in the world, and in each person. Renaissance thinkers, early scientists and even Isaac Newton studied and translated it.",
-      "The idea still appeals because it asks us to look for connections: between our habits and our results, and between small choices and the shape of a life."
+      "The idea still appeals because it asks us to look for connections: between our habits and our results, and between small choices and the shape of a life. Rings and pendants have long been used to keep such big ideas close at hand; the best-known example is the [memento mori](/archive/memento-mori/) skull ring."
     ]
   },
   {
@@ -151,14 +151,17 @@ exports.articles = [
   {
     slug: "memento-mori",
     date: "2026-11-24",
+    updated: "2026-12-22",
     title: "Memento Mori: Meaning, History and How to Wear a Skull Ring",
     seoTitle: "Memento Mori Meaning, History & Skull Rings",
-    desc: "What memento mori means, from Roman and Stoic thought to medieval art and 17th-century skull rings, plus how to choose, wear and gift a memento mori ring.",
+    desc: "What does memento mori mean? 'Remember that you will die': the Latin explained, its history from Rome to 17th-century skull rings, and how to wear one.",
     teaser: "Two Latin words, 'remember you will die', and how they became one of jewellery's oldest designs.",
     shop: "rings",
     products: ["memento-mori-skull-ring", "memento-mori-inlay-signet", "emblem-skull-steel-ring"],
     body: [
-      "Memento mori is Latin for 'remember that you will die'. Said aloud it sounds grim, yet for most of its long history the phrase has been used in the opposite spirit: as a push to live well, to stay humble and to spend time on what matters. Few symbols have been carried on the body for as long. This story follows the idea from ancient Rome to today's skull rings, and ends with practical advice for anyone choosing one.",
+      "Memento mori is a Latin phrase that means 'remember that you will die'. Said aloud it sounds grim, yet for most of its long history the phrase has been used in the opposite spirit: as a push to live well, to stay humble and to spend time on what matters. Few symbols have been carried on the body for as long. This story follows the idea from ancient Rome to today's skull rings, and ends with practical advice for anyone choosing one.",
+      "## What does memento mori mean, word by word?",
+      "Memento is the command form of the Latin verb meminisse, 'to remember', so on its own it means 'remember!'. Mori is the infinitive of morior, 'to die'. Taken literally the two words say 'remember to die' or 'remember dying', which is why translators render the phrase more naturally as 'remember that you must die' or 'remember you are mortal'. It is a short reminder, not a curse or a threat, and it does not belong to a single religion: Roman philosophers, Christian preachers, painters and modern writers have each used it in their own way, as the history below shows.",
       "## Rome: a reminder in the moment of glory",
       "A popular story says that when a Roman general rode through the city in a triumph, a servant stood behind him whispering 'remember you are mortal'. The earliest clear source is the Christian writer Tertullian, around 200 AD, who mentions a triumphing general being told to look behind him and remember that he is a man. Historians are careful about how widely this was practised, and the exact words 'memento mori' do not appear in his text. Even so, the image has lasted because it captures the idea perfectly: the moment of greatest success is exactly when a person most needs to remember their limits.",
       "## The Stoics: mortality as a reason to act well",
@@ -167,6 +170,9 @@ exports.articles = [
       "After the Black Death swept through Europe in the mid-1300s, the theme moved from philosophy into churches, books and town squares. Painters showed the Dance of Death, in which skeletons lead popes, kings, merchants and labourers in the same procession. A famous version was painted in the 1420s on the cemetery wall of the Holy Innocents in Paris. The message was equal for everyone: rank and wealth end at the same door, so live with humility and charity. Carved skulls also appeared on tombs, prayer beads and in books of hours.",
       "## Rings, watches and vanitas paintings",
       "In the 1500s and 1600s, memento mori became wearable. Goldsmiths in England and across Europe made rings with enamelled skulls, crossed bones, coffins and short mottos about life's brevity. Some were worn as a personal reminder; others were made in memory of someone who had died. Wills of the period often left money for friends to buy rings, and William Shakespeare's will of 1616 does exactly that. Over the following century, rings made for a named person who had died became their own tradition, known today as mourning rings. Watches shaped like skulls and Dutch still-life paintings called vanitas, with their skulls, hourglasses, candles and fading flowers, carried the same message into homes and pockets.",
+      "## Memento mori, memento vivere and carpe diem",
+      "Two other Latin phrases often travel with it. Carpe diem, 'seize the day', comes from the Roman poet Horace, whose short ode urges the reader to make the most of today and trust as little as possible in tomorrow. Memento vivere, 'remember to live', is a later phrase that many people now pair with memento mori as its bright side, and the two are sometimes engraved together. Both say the same thing from opposite ends: because time is limited, it is worth living fully now.",
+      "The Church kept a close cousin of the idea alive. On Ash Wednesday, the traditional Latin words spoken as ashes are placed on the forehead begin with the same verb: 'Memento, homo, quia pulvis es, et in pulverem reverteris', 'remember, man, that you are dust, and to dust you shall return', echoing Genesis 3:19. That is one reason the phrase still feels familiar to many Christian families, including in Brazil and across Africa, even to people who have never studied Latin.",
       "## What a memento mori ring means today",
       "Today most people who wear a skull ring are not thinking about death in a dark way. They wear it as a reminder of the same things the Stoics talked about: time is limited, so use it. Some see it as a symbol of courage, of having come through hard times, or of not taking life too seriously. Others like the design for its history and craftsmanship. The skull also connects to other symbols of cycles and renewal, such as the [ouroboros](/archive/ouroboros/), the serpent that eats its own tail, and the idea of [as above, so below](/archive/as-above-so-below/).",
       "## Is a skull ring unlucky?",
@@ -176,8 +182,16 @@ exports.articles = [
       "On the hand, a signet is traditionally worn on the little finger, but the index or ring finger works just as well today. Steel and tungsten rings can't be resized, so measure your finger at the end of the day, when fingers are slightly larger. Stainless steel is a good choice for warm climates: it resists rust and doesn't tarnish like silver. Wipe it with a soft cloth and keep it away from strong cleaning products.",
       "## A thoughtful gift",
       "Because of its meaning, a memento mori ring makes a good gift for moments that mark a new chapter: a graduation, a first job, a milestone birthday or a recovery from a difficult time. Add a short note explaining the phrase, so the gift is understood as encouragement to make the most of life.",
+      "{{faq}}",
       "## Questions before you order?",
       "Membership of The Gilded Order is free and includes every Archive story and updates on new pieces; [join here](/membership/). If you need help with sizing or delivery to your country, [contact us](/contact/) and we will answer on WhatsApp."
+    ],
+    faq: [
+      ["What does memento mori mean?", "Memento mori is a Latin phrase meaning 'remember that you will die'. It has long been used as encouragement to use your time well and stay humble, not as a threat or a bad omen."],
+      ["How do you pronounce memento mori?", "In English it is usually said meh-MEN-toh MOR-ee, with the stress on 'men' and 'mor'."],
+      ["What is the opposite of memento mori?", "There is no strict opposite, but memento vivere, 'remember to live', is often paired with it today, and carpe diem, 'seize the day', from the Roman poet Horace, carries a similar message from the cheerful side."],
+      ["Is memento mori a religious phrase?", "Not only. Roman Stoic philosophers wrote about remembering death before Christianity spread, and later Christian preachers, artists and the Ash Wednesday words 'memento, homo, quia pulvis es' gave it a religious setting. Wearing it does not signal membership of any church or group."],
+      ["Does a memento mori skull ring bring bad luck?", "No. In this tradition the skull is a reminder and has no power to bring good or bad fortune. Because some families link skulls with mourning, it is kind to ask before giving one, or to choose a design where the skull is a small detail."]
     ]
   },
   {
