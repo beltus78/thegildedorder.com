@@ -45,6 +45,7 @@ const { articles: baseArticles } = require("./data/content");
 const I18N = require("./data/i18n");
 const PT = require("./data/products.i18n");
 const AT = require("./data/articles.i18n");
+const PD = require("./data/products.details"); // details (material, size, finish, care) + symbol sentence, EN/FR/PT
 const COUNTRIES = require("./data/countries");
 
 const OUT = path.join(__dirname, "dist");
@@ -63,6 +64,8 @@ const missing = baseProducts.filter(p => !PT[p.slug]).map(p => p.slug);
 if (missing.length) throw new Error("Missing translations for: " + missing.join(", "));
 const missingMeta = baseProducts.filter(p => p.meta && LANGS.some(lg => lg !== "en" && !PT[p.slug][lg][2])).map(p => p.slug);
 if (missingMeta.length) throw new Error("Missing FR/PT meta descriptions for: " + missingMeta.join(", "));
+const missingDetails = Object.keys(PD).filter(k => !baseProducts.some(p => p.slug === k) || LANGS.some(lg => !PD[k][lg] || !PD[k][lg][0] || (!!PD[k].en[1] !== !!PD[k][lg][1])));
+if (missingDetails.length) throw new Error("Product details need a known slug and EN/FR/PT text: " + missingDetails.join(", "));
 
 const WA_ICON = `<svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>`;
 const LOGO = `<svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/><path d="M32 12 L49 42 L15 42 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 22 L40.5 37 L23.5 37 Z" fill="currentColor" opacity=".9"/><circle cx="32" cy="50" r="2" fill="currentColor"/></svg>`;
@@ -95,6 +98,7 @@ for (const lang of LANGS) {
   const L = p => pre + p;                 // localise an internal link
   const CATS = Object.fromEntries(CAT_KEYS.map(k => [k, { name: T.cats[k][0], blurb: T.cats[k][1], guide: T.cats[k][2] }]));
   const products = baseProducts.map(p => lang === "en" ? p : { ...p, name: PT[p.slug][lang][0], desc: PT[p.slug][lang][1], meta: PT[p.slug][lang][2], seoTitle: PT[p.slug][lang][3] });
+  products.forEach((p, i) => { const d = PD[p.slug] && PD[p.slug][lang]; if (d) products[i] = { ...p, details: d[0], symbol: d[1] }; });
   // Collections (symbol views across categories): products carry `sym: [key]`; names/blurbs in data/i18n.js `cols`.
   const COLS = Object.fromEntries(COL_KEYS.map(k => [k, { name: T.cols[k][0], blurb: T.cols[k][1], title: T.cols[k][2], desc: T.cols[k][3] }]));
   const articles = baseArticles.map(a => lang === "en" ? a : { ...a, title: AT[a.slug][lang][0], teaser: AT[a.slug][lang][1], body: AT[a.slug][lang][2], desc: AT[a.slug][lang][3], seoTitle: AT[a.slug][lang][4], faq: AT[a.slug][lang][5] });
@@ -240,7 +244,7 @@ ${joinBand}
     const ask = onRequest(p);
     const related = [...(p.related || []).map(s => products.find(x => x.slug === s)).filter(Boolean), ...products.filter(x => x.cat === p.cat && x.slug !== p.slug && !(p.related || []).includes(x.slug))].slice(0, 4);
     const priceText = ask ? T.onRequest : (p.priceFrom ? T.from : "") + money(p.price);
-    const ld = { "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.desc, image: thumbs.filter(n => n <= imgCount(p)).map(n => cfg.siteUrl + imgUrl(p, n)), url: cfg.siteUrl + L(`/shop/p/${p.slug}/`),
+    const ld = { "@context": "https://schema.org", "@type": "Product", name: p.name, description: [p.desc, p.details, p.symbol].filter(Boolean).join("\n\n"), image: thumbs.filter(n => n <= imgCount(p)).map(n => cfg.siteUrl + imgUrl(p, n)), url: cfg.siteUrl + L(`/shop/p/${p.slug}/`),
       sku: p.slug, brand: { "@type": "Brand", name: cfg.name }, offers: { "@type": "Offer", url: cfg.siteUrl + L(`/shop/p/${p.slug}/`), priceCurrency: "USD", price: p.price, availability: "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition", shippingDetails: shippingLd(p.price), hasMerchantReturnPolicy: returnLd(cfg.siteUrl + L("/legal/shipping-returns/")) } };
     const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -258,7 +262,7 @@ ${joinBand}
     <a class="crumb" href="${L(`/shop/${p.cat}/`)}">← ${esc(CATS[p.cat].name)}</a>
     <h1>${esc(p.name)}</h1>
     <p class="price big">${priceText}</p>
-    <p class="desc">${esc(lead)}</p>${more.map(t => `<p class="desc-more">${esc(t)}</p>`).join("")}
+    <p class="desc">${esc(lead)}</p>${[...more, ...(p.details ? p.details.split("\n\n") : [])].map(t => `<p class="desc-more">${esc(t)}</p>`).join("")}
     ${p.cat === "rings" && !p.priceFrom && !ask ? `<label class="field">${T.ringSize}<select data-size>${[7, 8, 9, 10, 11, 12, 13].map(s => `<option${s === 9 ? " selected" : ""}>${s}</option>`).join("")}</select></label>` : ""}
     ${ask ? `<a class="btn gold full" href="${wa(T.waOnRequest(p.name))}" target="_blank" rel="noopener">${WA_ICON} ${T.orderOnRequest}</a>` :
       p.priceFrom ? `<a class="btn gold full" href="${wa(T.waQuote(p.name))}" target="_blank" rel="noopener">${T.requestQuote}</a>` :
@@ -266,7 +270,7 @@ ${joinBand}
        <button class="btn gold full" data-add='${esc(JSON.stringify({ slug: p.slug, name: p.name, price: p.price }))}'>${T.addToCart}</button>`}
     ${ask ? "" : `<a class="btn wa full mt" href="${wa(T.waInterested(p.name, priceText))}" target="_blank" rel="noopener">${WA_ICON} ${T.askOrderWa}</a>`}
     <p class="help-line">${esc(T.sizeHelp)}</p>
-    ${(g => g ? `<p class="help-line">✦ ${esc(T.symbolStory)} <a href="${L(`/archive/${g.slug}/`)}">${esc(g.title)}</a></p>` : "")(p.guide && articles.find(a => a.slug === p.guide))}
+    ${(g => g ? `<p class="help-line">✦ ${p.symbol ? esc(p.symbol) + " " : ""}${esc(T.symbolStory)} <a href="${L(`/archive/${g.slug}/`)}">${esc(g.title)}</a></p>` : "")(p.guide && articles.find(a => a.slug === p.guide))}
     <p class="join-nudge">✦ ${esc(T.joinBand[0])}. <a href="${L("/membership/")}">${T.joinFree}</a></p>
     <ul class="assurances">${(ask ? T.assurancesOnRequest : T.assurances).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
     ${p.prop65 ? `<p class="fine warn">${esc(T.prop65)}</p>` : ""}

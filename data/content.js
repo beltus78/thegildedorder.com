@@ -3,13 +3,13 @@ exports.articles = [
   {
     slug: "eye-of-providence",
     date: "2026-11-16",
-    updated: "2026-12-18",
+    updated: "2026-12-24",
     title: "The Eye of Providence: Meaning of the All-Seeing Eye",
     seoTitle: "Eye of Providence Meaning: The All-Seeing Eye Explained",
     desc: "All-seeing eye meaning: the Eye of Providence in Christian art, the 1782 US Great Seal, later Masonic use, whether to wear it, and how to style or gift one.",
     teaser: "How an eye inside a triangle travelled from Renaissance altarpieces to the back of the US dollar.",
     shop: "eye",
-    products: ["all-seeing-eye-ring", "all-seeing-eye-earrings", "dainty-eye-of-providence-charm", "all-seeing-eye-amulet"],
+    products: ["all-seeing-eye-ring", "all-seeing-eye-earrings", "dainty-eye-of-providence-charm", "all-seeing-eye-amulet", "sterling-eye-pendant", "eye-necklace-gift-card"],
     body: [
       "The all-seeing eye, an eye set inside a triangle and surrounded by rays of light, is properly called the Eye of Providence. You can find it on church ceilings, on the back of the US one-dollar bill and on necklaces around the world. This guide explains where the symbol really comes from, what it means, whether it is OK to wear one, and how to style or give an eye pendant.",
       "## What the Eye of Providence means",
@@ -51,13 +51,13 @@ exports.articles = [
   {
     slug: "square-and-compass",
     date: "2026-11-16",
-    updated: "2026-12-15",
+    updated: "2026-12-24",
     title: "The Square and Compass: Meaning and History",
     seoTitle: "Square and Compass Meaning: History of the Emblem",
     desc: "Square and compass meaning: how medieval stonemasons' tools became the emblem of Freemasonry in the 1700s, and what the square and the compass stand for.",
     teaser: "Builders' tools that became one of the world's best-known emblems.",
     shop: "square-and-compass",
-    products: ["sterling-square-and-compass-signet", "square-and-compass-steel-signet", "square-and-compass-pendant", "square-and-compass-lapel-pin", "square-and-compass-cufflinks", "square-and-compass-tie-chain"],
+    products: ["sterling-square-and-compass-signet", "square-and-compass-steel-signet", "square-and-compass-pendant", "square-and-compass-lapel-pin", "square-and-compass-cufflinks", "square-and-compass-tie-chain", "square-and-compass-band-10mm", "black-shield-two-tone-ring"],
     body: [
       "The square and compass, a builder's square and a pair of compasses laid over each other, often with a letter G in the middle, is the best-known emblem of Freemasonry. You see it on lodge buildings, car badges, rings and cufflinks from Lagos and Johannesburg to Paris and São Paulo. This guide explains what the square and the compass each stand for, what the G means, where the emblem came from, and how, and whether, to wear it.",
       "## What the square and compass mean",
@@ -115,10 +115,12 @@ exports.articles = [
   {
     slug: "the-pentagram",
     date: "2026-11-16",
+    updated: "2026-12-24",
     title: "The Pentagram",
     seoTitle: "Pentagram Meaning: History of the Five-Pointed Star",
     desc: "Pentagram meaning: the five-pointed star from Pythagoras and the golden ratio to Agrippa, and why the upside-down pentagram took on darker ideas later.",
     teaser: "A five-pointed star with a much older and kinder history than films suggest.",
+    products: ["interwoven-pentagram-pendant", "onyx-bat-pentagram-pendant", "pentacle-pendant", "lunar-pentacle-pendant", "carved-pentagram-wall-piece", "triple-moon-keepsake-box"],
     body: [
       "The five-pointed star drawn in one continuous line is thousands of years old. The followers of Pythagoras in ancient Greece used it as a sign of health and as a way to recognise one another.",
       "Its proportions hide the golden ratio again and again, which made it fascinating to mathematicians. In the 1500s the scholar Cornelius Agrippa drew a human figure inside it, with head, arms and legs at the five points.",
@@ -201,12 +203,13 @@ exports.articles = [
   {
     slug: "sacred-geometry",
     date: "2026-12-04",
+    updated: "2026-12-24",
     title: "Sacred Geometry: Meaning, History and Symbols for Your Home",
     seoTitle: "Sacred Geometry Meaning: History, Symbols & Decor",
     desc: "What sacred geometry means: the circle, vesica piscis, Flower of Life and Platonic solids, their real history, and how to use geometric decor at home.",
     teaser: "Circles, hexagons and perfect solids: the true story behind sacred geometry, and how to bring it into a room.",
     shop: "sacred-geometry",
-    products: ["flower-of-life-pendant", "metatron-cube-pendant", "flower-of-life-wall-art", "cathedral-hexagon-votive"],
+    products: ["flower-of-life-pendant", "metatron-cube-pendant", "flower-of-life-wall-art", "cathedral-hexagon-votive", "geometric-mosaic-candle-holder", "sacred-geometry-sphere-stand"],
     body: [
       "Sacred geometry is the old idea that certain shapes, such as the circle, the triangle, the hexagon and a handful of perfectly regular solids, say something about the order of the world. Builders, philosophers and artists in many cultures have used these forms to design temples, windows, tiles and textiles. Today the phrase also names a popular style of art and decor. This guide separates the documented history from the modern legends, explains the main symbols and ends with practical ideas for bringing geometric pieces into your home.",
       "## Why shapes were called sacred",
