@@ -334,7 +334,9 @@ ${a.faq.map(([q, ans]) => `  <details><summary>${esc(q)}</summary><p>${esc(ans)}
     // Optional "Shop this symbol" row (`products`: product slugs): rendered where the body has "{{products}}" (else before the FAQ/end).
     const picks = (a.products || []).map(s => products.find(p => p.slug === s)).filter(Boolean);
     const prodHtml = picks.length ? `<section class="shop-symbol"><h2>${esc(T.shopSymbol)}</h2><div class="grid">${picks.map(p => card(p)).join("")}</div></section>` : "";
-    const bodyHtml = a.body.map(p => p === "{{products}}" ? prodHtml : p === "{{faq}}" ? faqHtml : p.startsWith("## ") ? `<h2>${artInline(p.slice(3))}</h2>` : `<p>${artInline(p)}</p>`).join("") + (a.body.includes("{{products}}") ? "" : prodHtml) + (a.body.includes("{{faq}}") ? "" : faqHtml);
+    // Optional figure: a paragraph "![alt|caption](/assets/file.svg)" renders an illustration (asset path not localised).
+    const figHtml = p => { const m = p.match(/^!\[([^|\]]+)\|([^\]]+)\]\((\/assets\/[^)\s]+)\)$/); if (!m) throw new Error(`Bad figure in ${a.slug}: ${p}`); if (!fs.existsSync(path.join(__dirname, m[3]))) throw new Error("Missing figure file: " + m[3]); return `<figure class="art-fig"><img src="${m[3]}" alt="${esc(m[1])}" width="600" height="600" loading="lazy" decoding="async"><figcaption>${esc(m[2])}</figcaption></figure>`; };
+    const bodyHtml = a.body.map(p => p === "{{products}}" ? prodHtml : p === "{{faq}}" ? faqHtml : p.startsWith("![") ? figHtml(p) : p.startsWith("## ") ? `<h2>${artInline(p.slice(3))}</h2>` : `<p>${artInline(p)}</p>`).join("") + (a.body.includes("{{products}}") ? "" : prodHtml) + (a.body.includes("{{faq}}") ? "" : faqHtml);
     W(`archive/${a.slug}`, { title: a.title, fullTitle: a.seoTitle, desc: a.desc || a.teaser, active: "archive", ld, lastmod: a.updated || a.date, body: `
 <article class="wrap narrow article"><a class="crumb" href="${L("/archive/")}">← ${T.aTitle}</a><h1>${esc(a.title)}</h1><p class="lead">${esc(a.teaser)}</p>
 ${bodyHtml}

@@ -12,7 +12,7 @@ module.exports = {
     cats: {
       rings: ["Rings", "Signets, bands and statement rings in steel, silver, bronze and tungsten.", ["square-and-compass", "memento-mori"]],
       pendants: ["Pendants & Talismans", "Amulets and pendants drawn from old symbols of luck, love and protection."],
-      eye: ["The All-Seeing Eye", "Eye of Providence charm, pewter eye amulet, sterling silver and gold-tone eye pendants, a copper and opalite necklace, and eye rings and earrings to order.", "eye-of-providence"],
+      eye: ["The All-Seeing Eye", "Eye of Providence (the eye of God) jewellery: dainty charm, pewter amulet, sterling silver and gold-tone pendants, copper necklace, rings and earrings to order.", "eye-of-providence"],
       accessories: ["Men's Accessories", "Cufflinks, tie chains and slides for formal dress."],
       decor: ["Home & Ritual Decor", "Candle holders, boxes and wall pieces for a room with atmosphere."]
     },
@@ -131,7 +131,7 @@ module.exports = {
     cats: {
       rings: ["Bagues", "Chevalières, alliances et bagues de caractère en acier, argent, bronze et tungstène.", ["square-and-compass", "memento-mori"]],
       pendants: ["Pendentifs & talismans", "Amulettes et pendentifs inspirés d’anciens symboles de chance, d’amour et de protection."],
-      eye: ["L’Œil qui voit tout", "Charme Œil de la Providence, amulette en étain, pendentifs œil argent sterling et ton or, collier cuivre et opalite, bagues et boucles d’oreilles sur commande.", "eye-of-providence"],
+      eye: ["L’Œil qui voit tout", "Bijoux Œil de la Providence (l’œil de Dieu) : charme, amulette en étain, pendentifs argent sterling et ton or, collier cuivre, bagues et boucles sur commande.", "eye-of-providence"],
       accessories: ["Accessoires homme", "Boutons de manchette, chaînes et pinces à cravate pour les tenues habillées."],
       decor: ["Déco & rituel", "Bougeoirs, coffrets et pièces murales pour une pièce pleine d’atmosphère."]
     },
@@ -249,7 +249,7 @@ module.exports = {
     cats: {
       rings: ["Anéis", "Anéis de sinete, alianças e anéis marcantes em aço, prata, bronze e tungstênio.", ["square-and-compass", "memento-mori"]],
       pendants: ["Pingentes & talismãs", "Amuletos e pingentes inspirados em antigos símbolos de sorte, amor e proteção."],
-      eye: ["O Olho que Tudo Vê", "Pingente Olho da Providência, amuleto em estanho, pingentes de olho em prata esterlina e tom dourado, colar de cobre e opalita, anéis e brincos sob encomenda.", "eye-of-providence"],
+      eye: ["O Olho que Tudo Vê", "Joias Olho da Providência (olho de Deus): pingente, amuleto em estanho, pingentes em prata esterlina e dourados, colar de cobre, anéis e brincos sob encomenda.", "eye-of-providence"],
       accessories: ["Acessórios masculinos", "Abotoaduras, correntes e prendedores de gravata para trajes formais."],
       decor: ["Decoração & ritual", "Castiçais, caixas e peças de parede para um ambiente cheio de atmosfera."]
     },
