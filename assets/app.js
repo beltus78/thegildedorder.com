@@ -33,7 +33,8 @@
       document.querySelectorAll("[data-thumb]").forEach(function (x) { x.classList.remove("on"); });
       b.classList.add("on");
       main.classList.remove("is-ph");
-      main.onerror = function () { this.onerror = null; this.src = T.placeholder; };
+      main.style.display = "";
+      main.onerror = function () { this.onerror = null; this.style.display = "none"; };
       main.src = b.getAttribute("data-thumb");
     });
   });
@@ -56,7 +57,8 @@
     var c = load();
     if (!c.length) { box.innerHTML = '<p class="muted">' + f(T.cartEmpty, { shop: T.shop }) + '</p>'; }
     else box.innerHTML = c.map(function (i, idx) {
-      return '<div class="cart-item"><img src="' + T.placeholder + '" alt=""><div><strong>' + i.name.replace(/</g, "&lt;") + '</strong><br><span class="muted">' + money(i.price) +
+      var pic = T.imgs && T.imgs[i.slug]; // real product photo only; no photo → text-only row
+      return '<div class="cart-item' + (pic ? '' : ' no-photo') + '">' + (pic ? '<img src="' + pic + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '') + '<div><strong>' + i.name.replace(/</g, "&lt;") + '</strong><br><span class="muted">' + money(i.price) +
         '</span></div><div><input type="number" min="1" value="' + i.qty + '" data-idx="' + idx + '"><br><button data-rm="' + idx + '">' + T.remove + '</button></div></div>';
     }).join("");
     var total = c.reduce(function (s, i) { return s + i.price * i.qty; }, 0);

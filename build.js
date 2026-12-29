@@ -76,6 +76,10 @@ const imgCount = p => { try { return fs.readdirSync(path.join(IMG_DIR, p.slug)).
 const imgUrl = (p, n) => `${imgCount(p) >= n ? "" : cfg.imageBase.replace(/\/$/, "")}/products/${p.slug}/${n}.jpg`;
 const caesar = s => s.replace(/[A-Z]/g, c => String.fromCharCode((c.charCodeAt(0) - 65 + 3) % 26 + 65));
 const emblemFile = (key, lang) => `/assets/emblems/${key}-${lang}.svg`;
+// A product "has a photo" only when a real photo exists (on disk, or served from cfg.imageBase). Without one the product shows
+// no image at all (owner rule: no placeholder graphics) and gets no Product JSON-LD (Google merchant listings require an image).
+const hasPhoto = (p, n = 1) => imgCount(p) >= n || !!cfg.imageBase;
+const photoCount = p => cfg.imageBase ? Math.max(imgCount(p), cfg.imagesPerProduct) : imgCount(p);
 const placeholderFile = lang => lang === "en" ? "/assets/placeholder.svg" : `/assets/placeholder-${lang}.svg`;
 
 function placeholderSvg(lines) {
@@ -102,15 +106,13 @@ for (const lang of LANGS) {
   // Collections (symbol views across categories): products carry `sym: [key]`; names/blurbs in data/i18n.js `cols`.
   const COLS = Object.fromEntries(COL_KEYS.map(k => [k, { name: T.cols[k][0], blurb: T.cols[k][1], title: T.cols[k][2], desc: T.cols[k][3] }]));
   const articles = baseArticles.map(a => lang === "en" ? a : { ...a, title: AT[a.slug][lang][0], teaser: AT[a.slug][lang][1], body: AT[a.slug][lang][2], desc: AT[a.slug][lang][3], seoTitle: AT[a.slug][lang][4], faq: AT[a.slug][lang][5] });
-  const PH = placeholderFile(lang);
-  // No photo on disk → point straight at the placeholder (same look as the onerror fallback, no 404 image URL in the HTML).
-  // All product photos and placeholders are square: width/height stop layout shift. eager = above the fold (main product photo, first cards).
+  // No photo → no <img> at all (callers render a text-only layout). If a photo URL fails to load, the image hides itself.
+  // All product photos are square: width/height stop layout shift. eager = above the fold (main product photo, first cards).
   const img = (p, n, cls = "", eager = false) => {
     const load = eager === "high" ? `loading="eager" fetchpriority="high"` : eager ? `loading="eager"` : `loading="lazy"`;
     if (p.emblem && imgCount(p) < n) return `<img class="${(cls + " is-ph").trim()}" src="${emblemFile(p.emblem, lang)}" alt="${esc(p.name)} – ${T.illustration}" width="600" height="600" ${load}>`;
-    return imgCount(p) < n && !cfg.imageBase
-      ? `<img class="${(cls + " is-ph").trim()}" src="${PH}" alt="${esc(p.name)} – ${T.photo} ${n}" width="600" height="600" ${load}>`
-      : `<img class="${cls}" src="${imgUrl(p, n)}" alt="${esc(p.name)} – ${T.photo} ${n}" width="1000" height="1000" ${load} onerror="this.onerror=null;this.src='${PH}';this.classList.add('is-ph')">`;
+    return !hasPhoto(p, n) ? ""
+      : `<img class="${cls}" src="${imgUrl(p, n)}" alt="${esc(p.name)} – ${T.photo} ${n}" width="1000" height="1000" ${load} onerror="this.onerror=null;this.style.display='none'">`;
   };
   const W = (rel, opts) => {
     write((pre ? lang + "/" : "") + rel, layout({ ...opts, rel }));
@@ -119,7 +121,8 @@ for (const lang of LANGS) {
     const alts = opts.alts || Object.fromEntries(LANGS.map(lg => [lg, (lg === "en" ? "" : "/" + lg) + pp]));
     sitemap.push({ url: cfg.siteUrl + L(pp), alts, lastmod: opts.lastmod });
   };
-  const jsStrings = { ...T.js, rates: RATES, shop: L("/shop/"), placeholder: PH, wa: cfg.whatsapp };
+  const jsStrings = { ...T.js, rates: RATES, shop: L("/shop/"), wa: cfg.whatsapp,
+    imgs: Object.fromEntries(baseProducts.filter(p => hasPhoto(p)).map(p => [p.slug, imgUrl(p, 1)])) }; // cart thumbnails: real photos only
 
   function layout({ title, desc, body, active = "", rel, alts, ld, fullTitle }) {
     const nav = [["/shop/", T.nav.shop, "shop"], ["/membership/", T.nav.membership, "membership"], ["/archive/", T.nav.archive, "archive"], ["/about/", T.nav.about, "about"]]
@@ -180,10 +183,10 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
 </body></html>`;
   }
 
-  const card = (p, eager = false) => `<a class="card reveal"${onRequest(p) ? "" : ` data-price="${p.price}"`} href="${L(`/shop/p/${p.slug}/`)}">
-  <div class="card-img">${img(p, 1, "", eager)}${img(p, 2, "alt-img")}</div>
+  const card = (p, eager = false) => { const pic = img(p, 1, "", eager); return `<a class="card reveal${pic ? "" : " no-photo"}"${onRequest(p) ? "" : ` data-price="${p.price}"`} href="${L(`/shop/p/${p.slug}/`)}">
+  ${pic ? `<div class="card-img">${pic}${img(p, 2, "alt-img")}</div>` : ""}
   <div class="card-body"><span class="cat">${esc(CATS[p.cat].name)}</span><h3>${esc(p.name)}</h3>
-  <span class="price">${onRequest(p) ? T.onRequestShort : (p.priceFrom ? T.from : "") + money(p.price)}</span></div></a>`;
+  <span class="price">${onRequest(p) ? T.onRequestShort : (p.priceFrom ? T.from : "") + money(p.price)}</span>${pic ? "" : `<span class="card-note">${esc(T.ph[1])}</span>`}</div></a>`; };
 
   const joinBand = `<section class="join-band reveal"><div class="wrap join-inner"><div><h2>${esc(T.joinBand[0])}</h2><p>${esc(T.joinBand[1])}</p></div>
   <form class="join inline" data-join><input name="name" required placeholder="${esc(T.firstName)}"><button class="btn wa">${WA_ICON} ${T.joinWa}</button></form></div></section>`;
@@ -240,11 +243,12 @@ ${joinBand}
 
   // ---------- PRODUCT PAGES ----------
   for (const p of products) {
-    const thumbs = Array.from({ length: p.emblem ? imgCount(p) : Math.max(imgCount(p), cfg.imagesPerProduct) }, (_, i) => i + 1);
+    const thumbs = Array.from({ length: p.emblem ? imgCount(p) : photoCount(p) }, (_, i) => i + 1);
+    const mainPic = img(p, 1, "", "high");
     const ask = onRequest(p);
     const related = [...(p.related || []).map(s => products.find(x => x.slug === s)).filter(Boolean), ...products.filter(x => x.cat === p.cat && x.slug !== p.slug && !(p.related || []).includes(x.slug))].slice(0, 4);
     const priceText = ask ? T.onRequest : (p.priceFrom ? T.from : "") + money(p.price);
-    const ld = { "@context": "https://schema.org", "@type": "Product", name: p.name, description: [p.desc, p.details, p.symbol].filter(Boolean).join("\n\n"), image: thumbs.filter(n => n <= imgCount(p)).map(n => cfg.siteUrl + imgUrl(p, n)), url: cfg.siteUrl + L(`/shop/p/${p.slug}/`),
+    const ld = { "@context": "https://schema.org", "@type": "Product", name: p.name, description: [p.desc, p.details, p.symbol].filter(Boolean).join("\n\n"), image: thumbs.filter(n => hasPhoto(p, n)).map(n => cfg.siteUrl + imgUrl(p, n)), url: cfg.siteUrl + L(`/shop/p/${p.slug}/`),
       sku: p.slug, brand: { "@type": "Brand", name: cfg.name }, offers: { "@type": "Offer", url: cfg.siteUrl + L(`/shop/p/${p.slug}/`), priceCurrency: "USD", price: p.price, availability: "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition", shippingDetails: shippingLd(p.price), hasMerchantReturnPolicy: returnLd(cfg.siteUrl + L("/legal/shipping-returns/")) } };
     const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -253,11 +257,11 @@ ${joinBand}
       { "@type": "ListItem", position: 3, name: p.name, item: cfg.siteUrl + L(`/shop/p/${p.slug}/`) }] };
     const [lead, ...more] = p.desc.split("\n\n");
     W(`shop/p/${p.slug}`, { title: p.seoTitle || `${p.name} – ${CATS[p.cat].name}`, fullTitle: p.seoTitle && p.seoTitle.includes(" | ") ? p.seoTitle : undefined, desc: p.meta || [T.prodDescTail, T.prodDescTailShort].map(f => `${p.desc} ${f(money(p.price))}`).find(d => d.length <= 160) || `${p.desc} ${T.prodDescTail(money(p.price))}`, ld: crumbs, active: "shop", body: `
-<section class="wrap product">
-  <div class="gallery">
-    <div class="main-img" data-main>${img(p, 1, "", "high")}</div>
-    <div class="thumbs">${thumbs.map(n => `<button data-thumb="${imgUrl(p, n)}" aria-label="${T.photo} ${n}">${img(p, n)}</button>`).join("")}</div>
-  </div>
+<section class="wrap product${mainPic ? "" : " no-photo"}">
+  ${mainPic ? `<div class="gallery">
+    <div class="main-img" data-main>${mainPic}</div>
+    ${thumbs.length > 1 ? `<div class="thumbs">${thumbs.map(n => `<button data-thumb="${imgUrl(p, n)}" aria-label="${T.photo} ${n}">${img(p, n)}</button>`).join("")}</div>` : ""}
+  </div>` : ""}
   <div class="details">
     <a class="crumb" href="${L(`/shop/${p.cat}/`)}">← ${esc(CATS[p.cat].name)}</a>
     <h1>${esc(p.name)}</h1>
@@ -269,7 +273,8 @@ ${joinBand}
       `<label class="field">${T.quantity}<input type="number" min="1" value="1" data-qty></label>
        <button class="btn gold full" data-add='${esc(JSON.stringify({ slug: p.slug, name: p.name, price: p.price }))}'>${T.addToCart}</button>`}
     ${ask ? "" : `<a class="btn wa full mt" href="${wa(T.waInterested(p.name, priceText))}" target="_blank" rel="noopener">${WA_ICON} ${T.askOrderWa}</a>`}
-    <p class="help-line">${esc(T.sizeHelp)}</p>
+    <p class="help-line">${esc(T.sizeHelp)}</p>${mainPic ? "" : `
+    <p class="help-line">✦ ${esc(T.ph[1])}</p>`}
     ${(g => g ? `<p class="help-line">✦ ${p.symbol ? esc(p.symbol) + " " : ""}${esc(T.symbolStory)} <a href="${L(`/archive/${g.slug}/`)}">${esc(g.title)}</a></p>` : "")(p.guide && articles.find(a => a.slug === p.guide))}
     <p class="join-nudge">✦ ${esc(T.joinBand[0])}. <a href="${L("/membership/")}">${T.joinFree}</a></p>
     <ul class="assurances">${(ask ? T.assurancesOnRequest : T.assurances).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
@@ -277,7 +282,7 @@ ${joinBand}
   </div>
 </section>
 <section class="wrap section"><div class="section-head"><h2>${T.youMayLike}</h2></div><div class="grid">${related.map(p => card(p)).join("")}</div></section>
-${ask ? "" : `<script type="application/ld+json">${JSON.stringify(ld)}</script>`}` });
+${ask || !ld.image.length ? "" : `<script type="application/ld+json">${JSON.stringify(ld)}</script>`}` });
   }
 
   // ---------- CART ----------
