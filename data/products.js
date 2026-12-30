@@ -40,8 +40,8 @@ module.exports = [
     desc: "A made-to-order fraternal ring with your choice of stone and side panels. Prices from $259 depending on options." },
   // sourced to order, price on request (added 2026-12-15)
   { name: "Ouroboros Ring", cat: "rings", price: null, emblem: "ouroboros", guide: "ouroboros", related: ["ouroboros-pendant", "eye-and-ouroboros-pendant"],
-    seoTitle: "Ouroboros Ring, Serpent Eating Its Tail | The Gilded Order",
-    meta: "Ouroboros ring, a serpent biting its own tail, sourced to order in sterling silver, steel or gold tone. Send your ring size for a price on WhatsApp.",
+    seoTitle: "Ouroboros Ring: Snake Eating Its Tail Ring | The Gilded Order",
+    meta: "Ouroboros ring, a snake eating its own tail, sourced to order in sterling silver, steel or gold tone. Send your ring size for a price on WhatsApp.",
     desc: "A ring formed by the ouroboros, the serpent that swallows its own tail, so the band itself becomes an unbroken circle. It is a natural shape for the symbol and a popular choice for men and women who like snake rings with meaning behind them.\n\nSourced to order. Ouroboros rings are made in sterling silver, stainless steel and gold-plated metal, from slim stacking bands to heavy sculpted rings. Tell us the style, metal and your ring size (US or EU), and we will send photos and a price on WhatsApp before you pay.\n\nThe ouroboros is worn as a reminder of cycles and renewal, not as a charm: it brings no luck or protection." },
   { name: "Templar Cross Signet Ring", cat: "rings", price: null, emblem: "cross-pattee", guide: "knights-templar", related: ["templar-cross-pattee-pendant", "templar-shield-tie-slide"],
     seoTitle: "Templar Cross Signet Ring (Cross Pattée) | The Gilded Order",
