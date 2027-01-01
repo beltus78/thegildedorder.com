@@ -442,4 +442,31 @@ fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap
   fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`);
   fs.writeFileSync(path.join(OUT, "sitemap.txt"), sitemap.map(e => e.url).join("\n") + "\n");
 }
+// ---------- GOOGLE MERCHANT CENTER FEED (/merchant-feed.xml) ----------
+// Only pieces a buyer can order straight away: fixed price (not "from"), in the checkout catalog, with a real photo.
+// Price, shipping and returns mirror the product page, functions/_shipping.js and the Shipping & Returns page.
+{
+  const xe = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const GCAT = { rings: 200, pendants: 197, eye: 188, accessories: 167, decor: 696 };
+  const PTYPE = { rings: "Jewelry > Rings", pendants: "Jewelry > Pendants & Necklaces", eye: "Jewelry > All-Seeing Eye", accessories: "Accessories", decor: "Home Decor" };
+  const colorOf = p => { const t = (p.name + " " + (p.desc || "")).toLowerCase();
+    for (const [re, c] of [[/\bblack\b|obsidian|onyx/, "Black"], [/gold|gilded|brass/, "Gold"], [/sterling|silver|steel|tungsten|pewter/, "Silver"], [/bronze|copper/, "Bronze"]]) if (re.test(t)) return c;
+    return "Multicolor"; };
+  const items = baseProducts.filter(p => p.price != null && !p.priceFrom && imgCount(p) > 0).map(p => {
+    const d = PD[p.slug] && PD[p.slug].en; const url = `${cfg.siteUrl}/shop/p/${p.slug}/`;
+    const desc = [p.desc, d && d[0]].filter(Boolean).join(" ").replace(/\s+/g, " ").slice(0, 4900);
+    const imgs = Array.from({ length: imgCount(p) }, (_, i) => `${cfg.siteUrl}/products/${p.slug}/${i + 1}.jpg`);
+    const ship = ["US", ...SHIP_COUNTRIES.filter(c => c !== "US")].map(c => { const r = c === "US" ? RATES.US : RATES.INTL;
+      return `<g:shipping><g:country>${c}</g:country><g:service>Standard</g:service><g:price>${(p.price >= r.freeOver ? 0 : r.rate).toFixed(2)} USD</g:price></g:shipping>`; }).join("");
+    const apparel = p.cat !== "decor";
+    return `<item><g:id>${xe(p.slug)}</g:id><title>${xe(p.name)}</title><description>${xe(desc)}</description><link>${url}</link>` +
+      `<g:image_link>${imgs[0]}</g:image_link>${imgs.slice(1, 10).map(u => `<g:additional_image_link>${u}</g:additional_image_link>`).join("")}` +
+      `<g:availability>in_stock</g:availability><g:price>${Number(p.price).toFixed(2)} USD</g:price><g:condition>new</g:condition>` +
+      `<g:brand>${xe(cfg.name)}</g:brand><g:identifier_exists>no</g:identifier_exists><g:google_product_category>${GCAT[p.cat] || 188}</g:google_product_category>` +
+      `<g:product_type>${xe(PTYPE[p.cat] || "Jewelry")}</g:product_type>` +
+      (apparel ? `<g:age_group>adult</g:age_group><g:gender>unisex</g:gender><g:color>${colorOf(p)}</g:color>` : "") + ship + `</item>`;
+  });
+  fs.writeFileSync(path.join(OUT, "merchant-feed.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>${xe(cfg.name)}</title><link>${cfg.siteUrl}</link><description>${xe(cfg.tagline)}</description>\n${items.join("\n")}\n</channel></rss>\n`);
+  console.log(`Merchant feed: ${items.length} products`);
+}
 console.log(`Built ${baseProducts.length} products × ${LANGS.length} languages, ${sitemap.length} pages → dist/`);
