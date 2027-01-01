@@ -3,11 +3,34 @@
 module.exports = [
   {
     slug: "south-africa", prep: "to South Africa", lang: "en", country: "South Africa", cities: "Johannesburg, Cape Town, Durban and Pretoria",
-    title: "Masonic Rings & All-Seeing Eye Jewellery in South Africa",
-    desc: "Shop Masonic-style rings, all-seeing eye necklaces and talisman pendants in South Africa. Order on WhatsApp, join The Gilded Order free.",
-    h1: "Symbol jewellery for South Africa",
-    intro: ["From Johannesburg to Cape Town, more and more people wear symbols that carry a story: the square and compass, the all-seeing eye, the ouroboros. The Gilded Order brings together rings, talismans and decor built around these emblems, with every price shown up front.",
+    title: "Masonic Rings & Eye Jewellery in South Africa",
+    desc: "Masonic rings in South Africa: square and compass signets and bands in steel and sterling silver, US sizes 7–13 with a mm size chart. Order on WhatsApp.",
+    h1: "Masonic rings and symbol jewellery for South Africa",
+    intro: ["From Johannesburg to Cape Town, more and more people wear symbols that carry a story: the square and compass, the all-seeing eye, the ouroboros. The Gilded Order brings together [rings](/shop/rings/), talismans and decor built around these emblems, with every price shown up front. If you are searching for Masonic rings (vrymesselaarsringe, as many Afrikaans speakers call them), start with the square and compass signets and bands below.",
       "Choose your piece online, then send us a WhatsApp message. We confirm your ring size, delivery to your address in South Africa and the total before you pay anything."],
+    guide: [
+      "## Masonic rings in South Africa: what we offer",
+      "The square and compass is the best-known emblem of Freemasonry, and a ring that carries it is what most South Africans mean by a Masonic ring or a vrymesselaarsring. We sell these rings as symbol jewellery. We are a jewellery shop, not a lodge, and we have no link to any Masonic body; buying a ring does not make anyone a member of anything. Our buyers include people who want an everyday ring with the emblem, relatives choosing a gift, and people who simply like the history behind the design.",
+      "{{products}}",
+      "Our four square and compass rings cover the main styles. The Sterling Square & Compass Signet is solid sterling silver with the emblem engraved on the signet face, our most traditional ring. The Square & Compass Steel Signet is stainless steel, light and made for daily wear. The Square & Compass Band is a flat stainless steel band 10mm wide, about 7 grams, with the emblem set into the face. The Black Shield Two-Tone Ring frames a black enamel shield in steel, with a polished silver-colour square and compass at the centre. All four show their price on the product page and come in US sizes 7 to 13. You can see them together, with the pendant, lapel pin and cufflinks, in our [square and compass collection](/shop/square-and-compass/).",
+      "Prefer a different symbol on the hand? The All-Seeing Eye Ring and the [Templar Cross Signet Ring](/shop/p/templar-cross-signet-ring/) are sourced to order: there is no fixed price, so you send us your size and preferred finish on WhatsApp and we reply with a price before anything is agreed.",
+      "## A short history: Freemasonry at the Cape",
+      "Freemasonry reached South Africa in the Dutch period. In April 1772 Abraham van der Weijden, who held the office of Deputy Grand Master Abroad for the Grand Orient of the Netherlands, arrived at the Cape and warranted the lodge De Goede Hoop in Cape Town; the Grand Orient confirmed it later that year. The first English lodge followed in 1811, Scottish and Irish lodges later in the nineteenth century, and the Grand Lodge of South Africa was formed in 1961. These constitutions still work side by side today, which is one reason the square and compass is a familiar sight on rings, car badges and buildings across the country.",
+      "The emblem itself comes from the stonemason's tools. The square stands for honest conduct and the compasses for keeping one's desires within bounds, and the letter G often placed between them is usually read as Geometry or God. We tell the full story, with sources and the differences between countries, in [The Square and Compass: Meaning and History](/archive/square-and-compass/).",
+      "## “Illuminati rings”: what the label really means",
+      "Marketplace listings often call eye-in-a-triangle or pyramid rings “Illuminati rings”, and some put the same label on square and compass rings. It is a sales tag, not history. The Bavarian Illuminati was a real but short-lived society, founded in Ingolstadt in 1776 and suppressed by the Bavarian government in 1784 and 1785. The eye in a triangle is older Christian imagery, the Eye of Providence, and it became famous through the reverse of the United States Great Seal of 1782; we explain where the idea of an Illuminati link came from in [The Eye of Providence](/archive/eye-of-providence/). None of our rings is regalia of any order, and no ring brings wealth, luck, protection or membership. We will never promise that, and we never message anyone first asking for money.",
+      "## Ring sizes for South Africa",
+      "Our rings are sold in US sizes 7 to 13, chosen on each ring's page. Many South African jewellers measure a ring by its inside circumference in millimetres, the same way as European sizing, and some still use the older UK letter sizes. To avoid confusion, the table below gives each US size as an inside diameter and an inside circumference.",
+      "{{sizes}}",
+      "The easiest way to measure at home is to wrap a thin strip of paper around the base of your finger, mark where it overlaps, and measure the length in millimetres: that is your circumference. You can also measure straight across the inside of a ring that already fits you: that is the diameter. Measure at the end of the day, when fingers are slightly larger, and remember that a knuckle needs room to pass. If you fall between two sizes, choose the larger one for wide bands and signets, which sit more snugly than thin rings. Stainless steel rings cannot be resized later, so if you are unsure, ask a local jeweller to size your finger in millimetres and send us the number: we will match it to the right US size before you pay.",
+      "## Ordering a ring from South Africa",
+      "Choose your ring and size, then add it to the cart or tap the WhatsApp button and tell us your city. Orders ship within 3–7 business days, and tracked delivery to South Africa costs $19.95, free on orders over $150; delivery to Africa usually takes 10–21 business days after dispatch, and any import duties or taxes are paid by the recipient. Prices are in US dollars, and we agree the total and the payment method with you before anything is sent. Unworn items can be returned within 30 days of delivery. The details are on our [Shipping & Returns](/legal/shipping-returns/) page."
+    ],
+    guideProducts: ["sterling-square-and-compass-signet", "square-and-compass-steel-signet", "square-and-compass-band-10mm", "black-shield-two-tone-ring", "all-seeing-eye-ring", "templar-cross-signet-ring"],
+    guideCta: ["Shop all rings", "/shop/rings/", "Found your ring? Order it online or ask us on WhatsApp for your size."],
+    faqExtra: [["What is a vrymesselaarsring?", "Vrymesselaar is the Afrikaans word for a Freemason, so a vrymesselaarsring is a Masonic ring, usually a signet or band with the square and compass. We sell these as symbol jewellery and have no link to any Masonic body."],
+      ["What ring sizes do you offer?", "Our priced rings come in US sizes 7 to 13. If you know your size in millimetres or as a UK letter, send it on WhatsApp and we will match it to the right US size before you pay."],
+      ["Are these Illuminati rings?", "No. “Illuminati ring” is a marketplace label, not a historical object. Our rings carry well-known symbols such as the square and compass and the Eye of Providence, and they bring no wealth, luck or membership."]],
     featured: ["sterling-square-and-compass-signet", "enamel-and-crystal-nugget-ring", "copper-and-opalite-eye-necklace", "dainty-eye-of-providence-charm", "square-and-compass-tie-chain", "cathedral-hexagon-votive"]
   },
   {
@@ -104,12 +127,12 @@ module.exports = [
 
 // Shared wording for the country pages
 module.exports.text = {
-  en: { cities: c => `Delivery enquiries welcome from ${c} and across the country.`, popular: "Popular pieces", allShop: "See all 48 pieces →",
+  en: { cities: c => `Delivery enquiries welcome from ${c} and across the country.`, popular: "Popular pieces", allShop: "See all 48 pieces →", sizeHead: ["US size", "Inside diameter", "Inside circumference"],
     faq: [["Do you deliver {prep}?", "Send us your order on WhatsApp with your city. We'll confirm the delivery options {prep} and the cost before you pay anything."],
       ["How do I pay?", "We agree the total and the payment method with you on WhatsApp before anything is sent. We never ask for payment to join."],
       ["Is membership really free?", "Yes. Membership is free, always. Members get new drops first, Archive stories and the monthly cipher prize."],
       ["Is The Gilded Order a secret society?", "No. We're a jewellery brand and members' club. We never promise money, fame or visas, and we never message people first asking for payment."]] },
-  fr: { cities: c => `Demandes de livraison bienvenues depuis ${c} et tout le pays.`, popular: "Pièces populaires", allShop: "Voir les 48 pièces →",
+  fr: { cities: c => `Demandes de livraison bienvenues depuis ${c} et tout le pays.`, popular: "Pièces populaires", allShop: "Voir les 48 pièces →", sizeHead: ["Taille US", "Diamètre intérieur", "Tour de doigt"],
     faq: [["Livrez-vous {prep} ?", "Envoyez-nous votre commande sur WhatsApp avec votre ville. Nous confirmons les options et le coût de livraison {prep} avant tout paiement."],
       ["Comment payer ?", "Nous convenons du total et du moyen de paiement avec vous sur WhatsApp avant tout envoi. Nous ne demandons jamais de paiement pour adhérer."],
       ["L’adhésion est-elle vraiment gratuite ?", "Oui, toujours. Les membres découvrent les nouveautés en premier, lisent les Archives et jouent au chiffre du mois."],

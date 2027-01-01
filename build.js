@@ -359,16 +359,23 @@ ${bodyHtml}
   for (const c of COUNTRIES.filter(c => c.lang === lang)) {
     const CT = COUNTRIES.text[lang] || COUNTRIES.text.en;
     const fill = x => x.replace(/\{prep\}/g, c.prep).replace(/\{country\}/g, c.country);
-    const faq = CT.faq.map(([q, a]) => [fill(q), fill(a)]);
+    const faq = [...CT.faq, ...(c.faqExtra || [])].map(([q, a]) => [fill(q), fill(a)]);
+    // Optional buyer guide under the intro (`guide`: paragraphs like Archive bodies — "## " subheading, [text](/path) links,
+    // "{{products}}" = cards for `guideProducts`, "{{sizes}}" = US ring-size table; `guideCta`: [label, path]).
+    const gPicks = (c.guideProducts || []).map(sl => { const p = products.find(x => x.slug === sl); if (!p) throw new Error(`Unknown product ${sl} in country ${c.slug}`); return p; });
+    const sizeHtml = `<table class="size-table"><thead><tr><th>${esc(CT.sizeHead[0])}</th><th>${esc(CT.sizeHead[1])}</th><th>${esc(CT.sizeHead[2])}</th></tr></thead><tbody>${[7, 8, 9, 10, 11, 12, 13].map(s => { const d = 11.63 + 0.8128 * s; return `<tr><td>${s}</td><td>${d.toFixed(1)} mm</td><td>${(d * Math.PI).toFixed(1)} mm</td></tr>`; }).join("")}</tbody></table>`;
+    const guideHtml = c.guide ? `<section class="wrap narrow article country-guide">${c.guide.map(x => x === "{{products}}" ? `<div class="shop-symbol"><div class="grid">${gPicks.map(p => card(p)).join("")}</div></div>` : x === "{{sizes}}" ? sizeHtml : x.startsWith("## ") ? `<h2>${artInline(x.slice(3))}</h2>` : `<p>${artInline(x)}</p>`).join("\n")}
+${c.guideCta ? `<div class="article-cta"><p>${esc(c.guideCta[2] || "")}</p><a class="btn gold" href="${L(c.guideCta[1])}">${esc(c.guideCta[0])}</a> <a class="btn wa" href="${wa(T.waHello + " (" + c.country + ")")}" target="_blank" rel="noopener">${WA_ICON} ${T.chatOnWa}</a></div>` : ""}</section>` : "";
     const pair = c.slug === "cameroon" ? { en: "/cameroon/", fr: "/fr/cameroun/" } : c.slug === "cameroun" ? { en: "/cameroon/", fr: "/fr/cameroun/" } : { [lang]: L(`/${c.slug}/`) };
     const picks = c.featured.map(sl => products.find(p => p.slug === sl)).filter(Boolean);
     W(c.slug, { fullTitle: `${c.title} | ${cfg.name}`, desc: c.desc, alts: pair,
       ld: { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
       body: `
 <section class="page-head country-head"><div class="wrap"><p class="eyebrow">${esc(c.country)}</p><h1 class="shimmer">${esc(c.h1)}</h1>
-  ${c.intro.map(t => `<p class="lead">${esc(t)}</p>`).join("")}
+  ${c.intro.map(t => `<p class="lead">${artInline(t)}</p>`).join("")}
   <div class="actions"><a class="btn wa" href="${wa(T.waHello + " (" + c.country + ")")}" target="_blank" rel="noopener">${WA_ICON} ${T.chatOnWa}</a><a class="btn gold" href="${L("/shop/")}">${T.exploreShop}</a><a class="btn ghost" href="${L("/membership/")}">${T.joinFree}</a></div>
   <p class="fine">${esc(CT.cities(c.cities))}</p></div></section>
+${guideHtml}
 <section class="wrap section"><div class="section-head"><h2>${CT.popular}</h2><a href="${L("/shop/")}">${CT.allShop}</a></div><div class="grid">${withPhotos(picks, 8).map(p => card(p)).join("")}</div></section>
 <section class="wrap section how"><h2>${T.how[0]}</h2><div class="steps">${T.how[1].map(([h, t], i) => `<div class="step reveal"><span class="num">${i + 1}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("")}</div></section>
 ${joinBand}
